@@ -180,7 +180,6 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 .qty button.rm{background:#ffe5e5;color:#c62828;font-size:15px}
 
 .ph{cursor:zoom-in}
-.lupa{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:17px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .lb{position:fixed;inset:0;z-index:70;background:rgba(4,10,35,.94);display:flex;flex-direction:column}
 .lb[hidden]{display:none}
 .lbx{position:absolute;top:12px;right:12px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--deep);font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
@@ -366,7 +365,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
     g.innerHTML = P.filter(x => x.c === g.dataset.cat).map(x => {
       const msg = encodeURIComponent("Olá! Vi no site e tenho interesse em: " + x.n);
       return `<article class="card">
-        <div class="ph" data-img="${x.img}" role="button" tabindex="0" aria-label="Ver foto ampliada: ${esc(x.n)}"><img src="../img/${x.img}.jpg" alt="${esc(x.n)}" loading="lazy"><span class="lupa" aria-hidden="true">🔍</span>
+        <div class="ph" data-img="${x.img}" role="button" tabindex="0" aria-label="Ver foto ampliada: ${esc(x.n)}"><img src="../img/${x.img}.jpg" alt="${esc(x.n)}" loading="lazy">
           ${MOSTRAR_PRECOS && x.p ? `<span class="price"><small>R$</small>${x.p}</span>` : ""}
           ${x.b ? `<span class="badge">${esc(x.b)}</span>` : ""}</div>
         <div class="body"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
