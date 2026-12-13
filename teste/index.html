@@ -160,6 +160,15 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 .clear{margin-top:14px;border:0;background:none;color:#c62828;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .add{margin-top:8px;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:30px;background:var(--blue);color:#fff;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;width:100%}
 @media(max-width:600px){.buy{min-height:40px;font-size:14px}.add{font-size:13px;min-height:38px}}
+
+.fld{display:block;margin-top:10px;font-weight:700;font-size:14px;color:var(--deep)}
+.fld input{display:block;width:100%;margin-top:4px;padding:11px 12px;border:2px solid #e3e8f7;border-radius:12px;font:inherit;font-size:16px;color:var(--ink);box-sizing:border-box}
+.fld input:focus{outline:none;border-color:var(--blue)}
+.fld small{font-weight:600;color:#889}
+.row2{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.lembrar{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;font-weight:600}
+.erro{color:#c62828;font-weight:800;font-size:14px;margin-top:10px;display:none}
+.frete{font-size:13px;color:#667;margin-top:8px}
 </style>
 </head>
 <body>
@@ -346,19 +355,38 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 <button class="cartbar" id="cb" onclick="openCart()"><span>🛒 <span id="cq">0</span> itens</span><span>Ver · <b id="ct">R$ 0,00</b></span></button>
 <div class="modal" id="cart"><div class="sheet"><button class="x" onclick="cart.classList.remove('on')" aria-label="Fechar">✕</button>
 <h3>Seu pedido</h3><div id="lines"></div><div class="tot"><span>Total</span><span id="tt"></span></div>
+<label class="fld">Seu nome<input id="fNome" autocomplete="name" placeholder="Ex.: Maria Silva"></label>
 <div class="radio"><label><input type="radio" name="ent" value="Retirar na loja" checked>Retirar na loja</label><label><input type="radio" name="ent" value="Entrega">Entrega</label></div>
+<div id="addr" hidden>
+<div class="row2"><label class="fld">Rua<input id="fRua" autocomplete="address-line1" placeholder="Ex.: Rua das Flores"></label><label class="fld">Número<input id="fNum" inputmode="numeric" placeholder="123"></label></div>
+<label class="fld">Bairro<input id="fBairro" placeholder="Ex.: Centro"></label>
+<label class="fld">Cidade<input id="fCidade" value="Horizonte" autocomplete="address-level2"></label>
+<label class="fld">Ponto de referência <small>(opcional)</small><input id="fRef" placeholder="Ex.: perto da praça"></label>
+<p class="frete">A taxa e o horário da entrega são combinados com a loja pelo WhatsApp.</p>
+</div>
+<label class="lembrar"><input type="checkbox" id="fLembrar" checked> Lembrar meus dados neste aparelho</label>
+<p class="erro" id="fErro">Preencha a rua, o número e o bairro para a entrega.</p>
 <a class="send" id="send" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
 <p class="note">O pedido chega pronto no WhatsApp da loja. O vendedor confirma os produtos e envia a chave Pix para pagamento.</p></div></div>
 <script>
 const C={};const num=p=>parseFloat(p.replace(',','.'));const br=v=>'R$ '+v.toFixed(2).replace('.',',');
 function upd(){let q=0,t=0;for(const k in C){q+=C[k].q;t+=C[k].q*num(C[k].p)}cq.textContent=q;ct.textContent=br(t);cb.classList.toggle('on',q>0);tt.textContent=br(t);
 lines.innerHTML=Object.entries(C).map(([n,x])=>`<div class="line"><img src="../img/${x.i}.jpg" alt=""><span class="n">${n}<br><small>R$ ${x.p}</small></span><span class="qty"><button onclick="ch('${n}',-1)">−</button>${x.q}<button onclick="ch('${n}',1)">+</button></span></div>`).join('');
-const ent=document.querySelector('input[name=ent]:checked').value;
-const txt='Olá! Quero fazer este pedido pelo site:\n'+Object.entries(C).map(([n,x])=>`• ${x.q}x ${n} (R$ ${x.p})`).join('\n')+`\nTotal: ${br(t)}\n${ent}`;
+const ent=document.querySelector('input[name=ent]:checked').value;addr.hidden=ent!=='Entrega';
+const v=id=>document.getElementById(id).value.trim();
+let extra=v('fNome')?`\nNome: ${v('fNome')}`:'';
+if(ent==='Entrega'){extra+=`\nEndereço: ${v('fRua')}, ${v('fNum')} - ${v('fBairro')}, ${v('fCidade')}`+(v('fRef')?`\nReferência: ${v('fRef')}`:'');}
+const txt='Olá! Quero fazer este pedido pelo site:\n'+Object.entries(C).map(([n,x])=>`• ${x.q}x ${n} (R$ ${x.p})`).join('\n')+`\nTotal: ${br(t)}\n${ent}`+extra;
 send.href='https://wa.me/5585921616986?text='+encodeURIComponent(txt);if(!q)cart.classList.remove('on');}
 function ch(n,d){C[n].q+=d;if(C[n].q<=0)delete C[n];upd()}
 function openCart(){cart.classList.add('on')}
 document.addEventListener('change',e=>{if(e.target.name==='ent')upd()});
+const CK='rabak_cliente',CF=['fNome','fRua','fNum','fBairro','fCidade','fRef'];
+try{const d=JSON.parse(localStorage.getItem(CK)||'null');if(d)CF.forEach(k=>{if(d[k])document.getElementById(k).value=d[k]});}catch(e){}
+CF.forEach(k=>document.getElementById(k).addEventListener('input',()=>{fErro.style.display='none';upd();}));
+send.addEventListener('click',e=>{const ent=document.querySelector('input[name=ent]:checked').value;const v=id=>document.getElementById(id).value.trim();
+if(ent==='Entrega'&&(!v('fRua')||!v('fNum')||!v('fBairro'))){e.preventDefault();e.stopImmediatePropagation();fErro.style.display='block';return;}
+if(fLembrar.checked){const d={};CF.forEach(k=>d[k]=v(k));localStorage.setItem(CK,JSON.stringify(d));}else localStorage.removeItem(CK);});
 document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const n=b.dataset.n;C[n]=C[n]||{p:b.dataset.p,i:b.dataset.i,q:0};C[n].q++;upd();b.textContent='✓ No carrinho';setTimeout(()=>b.textContent='🛒 Adicionar',900);});
 </script>
 <div class="modal" id="mp"><div class="sheet"><button class="x" onclick="mp.classList.remove('on')" aria-label="Fechar">✕</button>
