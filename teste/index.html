@@ -180,12 +180,12 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 .qty button.rm{background:#ffe5e5;color:#c62828;font-size:15px}
 
 .ph{cursor:zoom-in}
-.lb{position:fixed;inset:0;z-index:70;background:rgba(4,10,35,.94);display:flex;flex-direction:column}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(4,10,35,.94);display:flex;flex-direction:column;touch-action:none}
 .lb[hidden]{display:none}
 .lbx{position:absolute;top:12px;right:12px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--deep);font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
-.lbimg{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;-webkit-overflow-scrolling:touch}
-.lbimg img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;display:block;margin:auto}
-.lbimg.zoom{display:block}.lbimg.zoom img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
+.lbimg{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;touch-action:none}
+.lbimg img{max-width:100%;max-height:100%;object-fit:contain;display:block;margin:auto;transform-origin:0 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;cursor:zoom-in}
+.lbimg img.zoom{cursor:grab}
 .lbinfo{background:#fff;color:var(--ink);border-radius:22px 22px 0 0;padding:16px 18px 20px}
 .lbinfo h3{font-family:"Baloo 2",Arial,sans-serif;font-size:22px;margin:0;color:var(--deep);line-height:1.15}
 .lbinfo p{margin:4px 0 10px;font-size:15px;color:#445}
@@ -315,7 +315,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbN">
 <button class="lbx" id="lbX" aria-label="Fechar foto">✕</button>
 <div class="lbimg" id="lbWrap"><img id="lbImg" alt=""></div>
-<div class="lbinfo"><h3 id="lbN"></h3><p id="lbD"></p><div class="lbrow" id="lbRow"></div><small>Toque na foto para ampliar ou reduzir</small></div>
+<div class="lbinfo"><h3 id="lbN"></h3><p id="lbD"></p><div class="lbrow" id="lbRow"></div><small id="lbDica">Use dois dedos na foto para ampliar ou reduzir</small></div>
 </div>
 <script>
 {
@@ -384,7 +384,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
   const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbWrap=document.getElementById('lbWrap');
   let lbAberto=false;
   function abrirFoto(key){const x=P.find(y=>y.img===key);if(!x)return;
-    lbImg.src='../img/'+x.img+'.jpg';lbImg.alt=x.n;lbWrap.classList.remove('zoom');
+    lbImg.src='../img/'+x.img+'.jpg';lbImg.alt=x.n;zReset();
     document.getElementById('lbN').textContent=x.n;document.getElementById('lbD').textContent=x.d;
     const msg=encodeURIComponent("Olá! Vi no site e tenho interesse em: "+x.n);
     document.getElementById('lbRow').innerHTML=(MOSTRAR_PRECOS&&x.p?`<span class="lbpreco">R$ ${x.p}</span>`:'')+(x.p?`<button class="add" data-n="${esc(x.n)}" data-p="${x.p}" data-i="${x.img}">🛒 Adicionar</button>`:`<a class="ask" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon}Consultar preço</a>`);
@@ -393,10 +393,42 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
   document.addEventListener('click',e=>{const ph=e.target.closest('.ph[data-img]');if(ph)abrirFoto(ph.dataset.img);});
   document.addEventListener('keydown',e=>{const ph=e.target.closest&&e.target.closest('.ph[data-img]');if(ph&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abrirFoto(ph.dataset.img);}if(e.key==='Escape'&&lbAberto)history.back();});
   document.getElementById('lbX').onclick=()=>history.back();
-  lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbWrap)history.back();});
+  lb.addEventListener('click',e=>{if(Date.now()-ultimoGesto<400)return;if(e.target===lb||e.target===lbWrap)history.back();});
   window.addEventListener('popstate',fecharFoto);
-  lbImg.addEventListener('click',e=>{const r=lbImg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
-    const z=lbWrap.classList.toggle('zoom');if(z){requestAnimationFrame(()=>{lbWrap.scrollLeft=fx*lbWrap.scrollWidth-lbWrap.clientWidth/2;lbWrap.scrollTop=fy*lbWrap.scrollHeight-lbWrap.clientHeight/2;});}});
+  // zoom da foto: dois dedos (celular), rodinha ou duplo clique (computador); a página não amplia
+  let zs=1,ztx=0,zty=0,ultimoGesto=0,ultTap=null,multi=false;const pts=new Map(),ZMAX=4;
+  lbImg.draggable=false;
+  document.getElementById('lbDica').textContent=matchMedia('(pointer:coarse)').matches?'Use dois dedos na foto para ampliar ou reduzir':'Use a rodinha do mouse ou clique duas vezes na foto para ampliar';
+  function zAplicar(){lbImg.style.transform=zs>1?`translate(${ztx}px,${zty}px) scale(${zs})`:'';lbImg.classList.toggle('zoom',zs>1);}
+  function zReset(){zs=1;ztx=0;zty=0;zAplicar();}
+  function zBase(){const w=lbWrap.getBoundingClientRect();return{wx:w.left,wy:w.top,W:w.width,H:w.height,bx:lbImg.offsetLeft,by:lbImg.offsetTop,bw:lbImg.offsetWidth,bh:lbImg.offsetHeight};}
+  function zLimitar(b){const sw=b.bw*zs,sh=b.bh*zs;
+    ztx=sw<=b.W?(b.W-sw)/2-b.bx:Math.min(-b.bx,Math.max(b.W-sw-b.bx,ztx));
+    zty=sh<=b.H?(b.H-sh)/2-b.by:Math.min(-b.by,Math.max(b.H-sh-b.by,zty));}
+  function zEm(cx,cy,ns,b){ns=Math.min(ZMAX,Math.max(1,ns));const px=(cx-b.wx-b.bx-ztx)/zs,py=(cy-b.wy-b.by-zty)/zs;
+    zs=ns;ztx=cx-b.wx-b.bx-zs*px;zty=cy-b.wy-b.by-zs*py;zLimitar(b);zAplicar();}
+  lbWrap.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:Date.now(),img:e.target===lbImg});
+    if(pts.size>1){multi=true;ultimoGesto=Date.now();}if(e.pointerType==='mouse')e.preventDefault();});
+  window.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p||!lbAberto)return;const b=zBase();
+    if(pts.size>1){const[a,c]=[...pts.values()];const d0=Math.hypot(a.x-c.x,a.y-c.y),mx0=(a.x+c.x)/2,my0=(a.y+c.y)/2;
+      p.x=e.clientX;p.y=e.clientY;const d1=Math.hypot(a.x-c.x,a.y-c.y),mx1=(a.x+c.x)/2,my1=(a.y+c.y)/2;
+      const ns=Math.min(ZMAX,Math.max(1,zs*(d0?d1/d0:1))),px=(mx0-b.wx-b.bx-ztx)/zs,py=(my0-b.wy-b.by-zty)/zs;
+      zs=ns;ztx=mx1-b.wx-b.bx-zs*px;zty=my1-b.wy-b.by-zs*py;zLimitar(b);zAplicar();ultimoGesto=Date.now();}
+    else{const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+      if(zs>1){ztx+=dx;zty+=dy;zLimitar(b);zAplicar();}if(Math.hypot(p.x-p.x0,p.y-p.y0)>10)ultimoGesto=Date.now();}});
+  function zFim(e){const p=pts.get(e.pointerId);if(!p)return;pts.delete(e.pointerId);
+    const tap=e.type==='pointerup'&&!multi&&p.img&&Date.now()-p.t<300&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)<10;
+    if(pts.size===0){multi=false;if(zs<1.05)zReset();}
+    if(!tap)return;const ag=Date.now();
+    if(ultTap&&ag-ultTap.t<350&&Math.hypot(e.clientX-ultTap.x,e.clientY-ultTap.y)<40){ultTap=null;if(zs>1)zReset();else zEm(e.clientX,e.clientY,2.5,zBase());}
+    else ultTap={t:ag,x:e.clientX,y:e.clientY};}
+  window.addEventListener('pointerup',zFim);window.addEventListener('pointercancel',zFim);
+  lbWrap.addEventListener('wheel',e=>{e.preventDefault();const ns=zs*Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.002));
+    zEm(e.clientX,e.clientY,ns,zBase());if(e.deltaY>0&&zs<1.03)zReset();},{passive:false});
+  lb.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(lbAberto)e.preventDefault();},{passive:false}));
+  window.addEventListener('resize',()=>{if(lbAberto&&zs>1){zLimitar(zBase());zAplicar();}});
 }
 </script>
 <button class="cartbar" id="cb" onclick="openCart()"><span>🛒 <span id="cq">0</span> itens</span><span>Ver · <b id="ct">R$ 0,00</b></span></button>
