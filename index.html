@@ -177,6 +177,21 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 [hidden]{display:none!important}
 #lines{clear:both}
 .qty button.rm{background:#ffe5e5;color:#c62828;font-size:15px}
+
+.ph{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(4,10,35,.94);display:flex;flex-direction:column;touch-action:none}
+.lb[hidden]{display:none}
+.lbx{position:absolute;top:12px;right:12px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--deep);font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.lbimg{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;touch-action:none}
+.lbimg img{max-width:100%;max-height:100%;object-fit:contain;display:block;margin:auto;transform-origin:0 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;cursor:zoom-in}
+.lbimg img.zoom{cursor:grab}
+.lbinfo{background:#fff;color:var(--ink);border-radius:22px 22px 0 0;padding:16px 18px 20px}
+.lbinfo h3{font-family:"Baloo 2",Arial,sans-serif;font-size:22px;margin:0;color:var(--deep);line-height:1.15}
+.lbinfo p{margin:4px 0 10px;font-size:15px;color:#445}
+.lbrow{display:flex;align-items:center;gap:12px}.lbrow .add,.lbrow .ask{flex:1;margin:0}
+.lbpreco{font-family:"Baloo 2",Arial,sans-serif;font-weight:800;font-size:26px;color:var(--deep);white-space:nowrap}
+.lbinfo small{display:block;text-align:center;color:#889;margin-top:10px;font-weight:600}
+@media(min-width:900px){.lb{flex-direction:row}.lbinfo{width:360px;border-radius:0;display:flex;flex-direction:column;justify-content:center}}
 </style>
 </head>
 <body>
@@ -295,6 +310,11 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 
 <a class="float" href="https://wa.me/5585921616986" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbN">
+<button class="lbx" id="lbX" aria-label="Fechar foto">✕</button>
+<div class="lbimg" id="lbWrap"><img id="lbImg" alt=""></div>
+<div class="lbinfo"><h3 id="lbN"></h3><p id="lbD"></p><div class="lbrow" id="lbRow"></div><small id="lbDica">Use dois dedos na foto para ampliar ou reduzir</small></div>
+</div>
 <script>
 {
   const WA = "5585921616986";
@@ -343,7 +363,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
     g.innerHTML = P.filter(x => x.c === g.dataset.cat).map(x => {
       const msg = encodeURIComponent("Olá! Vi no site e tenho interesse em: " + x.n);
       return `<article class="card">
-        <div class="ph"><img src="img/${x.img}.jpg" alt="${esc(x.n)}" loading="lazy">
+        <div class="ph" data-img="${x.img}" role="button" tabindex="0" aria-label="Ver foto ampliada: ${esc(x.n)}"><img src="img/${x.img}.jpg" alt="${esc(x.n)}" loading="lazy">
           ${MOSTRAR_PRECOS && x.p ? `<span class="price"><small>R$</small>${x.p}</span>` : ""}
           ${x.b ? `<span class="badge">${esc(x.b)}</span>` : ""}</div>
         <div class="body"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
@@ -357,6 +377,56 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
   const aberto = h >= 8 && h < fecha;
   el.textContent = aberto ? "Aberto agora" : "Fechado agora · abre às 08h";
   el.classList.toggle("fechado", !aberto);
+
+  // ===== foto ampliada =====
+  const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbWrap=document.getElementById('lbWrap');
+  let lbAberto=false;
+  function abrirFoto(key){const x=P.find(y=>y.img===key);if(!x)return;
+    lbImg.src='img/'+x.img+'.jpg';lbImg.alt=x.n;zReset();
+    document.getElementById('lbN').textContent=x.n;document.getElementById('lbD').textContent=x.d;
+    const msg=encodeURIComponent("Olá! Vi no site e tenho interesse em: "+x.n);
+    document.getElementById('lbRow').innerHTML=(MOSTRAR_PRECOS&&x.p?`<span class="lbpreco">R$ ${x.p}</span>`:'')+(x.p?`<button class="add" data-n="${esc(x.n)}" data-p="${x.p}" data-i="${x.img}">🛒 Adicionar</button>`:`<a class="ask" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon}Consultar preço</a>`);
+    lb.hidden=false;document.body.style.overflow='hidden';if(!lbAberto){lbAberto=true;history.pushState({foto:1},'');}document.getElementById('lbX').focus();}
+  function fecharFoto(){if(!lbAberto)return;lbAberto=false;lb.hidden=true;document.body.style.overflow='';}
+  document.addEventListener('click',e=>{const ph=e.target.closest('.ph[data-img]');if(ph)abrirFoto(ph.dataset.img);});
+  document.addEventListener('keydown',e=>{const ph=e.target.closest&&e.target.closest('.ph[data-img]');if(ph&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abrirFoto(ph.dataset.img);}if(e.key==='Escape'&&lbAberto)history.back();});
+  document.getElementById('lbX').onclick=()=>history.back();
+  lb.addEventListener('click',e=>{if(Date.now()-ultimoGesto<400)return;if(e.target===lb||e.target===lbWrap)history.back();});
+  window.addEventListener('popstate',fecharFoto);
+  // zoom da foto: dois dedos (celular), rodinha ou duplo clique (computador); a página não amplia
+  let zs=1,ztx=0,zty=0,ultimoGesto=0,ultTap=null,multi=false;const pts=new Map(),ZMAX=4;
+  lbImg.draggable=false;
+  document.getElementById('lbDica').textContent=matchMedia('(pointer:coarse)').matches?'Use dois dedos na foto para ampliar ou reduzir':'Use a rodinha do mouse ou clique duas vezes na foto para ampliar';
+  function zAplicar(){lbImg.style.transform=zs>1?`translate(${ztx}px,${zty}px) scale(${zs})`:'';lbImg.classList.toggle('zoom',zs>1);}
+  function zReset(){zs=1;ztx=0;zty=0;zAplicar();}
+  function zBase(){const w=lbWrap.getBoundingClientRect();return{wx:w.left,wy:w.top,W:w.width,H:w.height,bx:lbImg.offsetLeft,by:lbImg.offsetTop,bw:lbImg.offsetWidth,bh:lbImg.offsetHeight};}
+  function zLimitar(b){const sw=b.bw*zs,sh=b.bh*zs;
+    ztx=sw<=b.W?(b.W-sw)/2-b.bx:Math.min(-b.bx,Math.max(b.W-sw-b.bx,ztx));
+    zty=sh<=b.H?(b.H-sh)/2-b.by:Math.min(-b.by,Math.max(b.H-sh-b.by,zty));}
+  function zEm(cx,cy,ns,b){ns=Math.min(ZMAX,Math.max(1,ns));const px=(cx-b.wx-b.bx-ztx)/zs,py=(cy-b.wy-b.by-zty)/zs;
+    zs=ns;ztx=cx-b.wx-b.bx-zs*px;zty=cy-b.wy-b.by-zs*py;zLimitar(b);zAplicar();}
+  lbWrap.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:Date.now(),img:e.target===lbImg});
+    if(pts.size>1){multi=true;ultimoGesto=Date.now();}if(e.pointerType==='mouse')e.preventDefault();});
+  window.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p||!lbAberto)return;const b=zBase();
+    if(pts.size>1){const[a,c]=[...pts.values()];const d0=Math.hypot(a.x-c.x,a.y-c.y),mx0=(a.x+c.x)/2,my0=(a.y+c.y)/2;
+      p.x=e.clientX;p.y=e.clientY;const d1=Math.hypot(a.x-c.x,a.y-c.y),mx1=(a.x+c.x)/2,my1=(a.y+c.y)/2;
+      const ns=Math.min(ZMAX,Math.max(1,zs*(d0?d1/d0:1))),px=(mx0-b.wx-b.bx-ztx)/zs,py=(my0-b.wy-b.by-zty)/zs;
+      zs=ns;ztx=mx1-b.wx-b.bx-zs*px;zty=my1-b.wy-b.by-zs*py;zLimitar(b);zAplicar();ultimoGesto=Date.now();}
+    else{const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+      if(zs>1){ztx+=dx;zty+=dy;zLimitar(b);zAplicar();}if(Math.hypot(p.x-p.x0,p.y-p.y0)>10)ultimoGesto=Date.now();}});
+  function zFim(e){const p=pts.get(e.pointerId);if(!p)return;pts.delete(e.pointerId);
+    const tap=e.type==='pointerup'&&!multi&&p.img&&Date.now()-p.t<300&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)<10;
+    if(pts.size===0){multi=false;if(zs<1.05)zReset();}
+    if(!tap)return;const ag=Date.now();
+    if(ultTap&&ag-ultTap.t<350&&Math.hypot(e.clientX-ultTap.x,e.clientY-ultTap.y)<40){ultTap=null;if(zs>1)zReset();else zEm(e.clientX,e.clientY,2.5,zBase());}
+    else ultTap={t:ag,x:e.clientX,y:e.clientY};}
+  window.addEventListener('pointerup',zFim);window.addEventListener('pointercancel',zFim);
+  lbWrap.addEventListener('wheel',e=>{e.preventDefault();const ns=zs*Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.002));
+    zEm(e.clientX,e.clientY,ns,zBase());if(e.deltaY>0&&zs<1.03)zReset();},{passive:false});
+  lb.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(lbAberto)e.preventDefault();},{passive:false}));
+  window.addEventListener('resize',()=>{if(lbAberto&&zs>1){zLimitar(zBase());zAplicar();}});
 }
 </script>
 <button class="cartbar" id="cb" onclick="openCart()"><span>🛒 <span id="cq">0</span> itens</span><span>Ver · <b id="ct">R$ 0,00</b></span></button>
@@ -371,13 +441,14 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 <label class="fld">Ponto de referência <small>(opcional)</small><input id="fRef" placeholder="Ex.: perto da praça"></label>
 <button type="button" class="gps" id="gpsBtn">📍 Usar minha localização <small>(mais preciso)</small></button>
 <p class="frete" id="distMsg"></p>
+<p class="frete" id="gpsDica" hidden>Endereço preenchido pela sua localização. Se puder, confira a rua e coloque o <b>número da casa</b> e o <b>bairro</b>.</p>
 <p class="frete"><b>Entrega:</b> R$ 2,00 por km de carro (mínimo R$ 5,00) · entrega grátis a partir de R$ 100 · até 15 km. O horário é combinado com a loja pelo WhatsApp.</p>
 </div>
 <div class="resumo"><div class="sub" id="subL"><span>Produtos</span><span id="st"></span></div>
 <div class="sub" id="frL" hidden><span>Entrega <small id="frInfo"></small></span><span id="ft"></span></div>
 <div class="tot"><span>Total</span><span id="tt"></span></div></div>
 <label class="lembrar"><input type="checkbox" id="fLembrar" checked> Lembrar meus dados neste aparelho</label>
-<p class="erro" id="fErro">Preencha a rua, o número e o bairro para a entrega.</p>
+<p class="erro" id="fErro">Preencha a rua, o número e o bairro, ou toque em "📍 Usar minha localização".</p>
 <a class="send" id="send" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
 <p class="note">O pedido chega pronto no WhatsApp da loja. O vendedor confirma os produtos e envia a chave Pix para pagamento.</p></div></div>
 <script>
@@ -390,13 +461,14 @@ if(fr){ft.innerHTML=fr.v===null?'a combinar':(fr.v===0?'<span class="gratis">Gr�
 const totalF=t+(fr&&fr.v?fr.v:0);tt.textContent=br(totalF)+(fr&&fr.v===null?' + entrega':'');
 const v=id=>document.getElementById(id).value.trim();
 let extra=v('fNome')?`\nNome: ${v('fNome')}`:'';
-if(ent==='Entrega'){extra+=(v('fCep')?`\nCEP: ${v('fCep')}`:'')+`\nEndereço: ${v('fRua')}, ${v('fNum')} - ${v('fBairro')}, ${v('fCidade')}`+(v('fRef')?`\nReferência: ${v('fRef')}`:'')+(DIST&&DIST.fonte==='gps'?`\nLocalização: https://maps.google.com/?q=${DIST.lat.toFixed(6)},${DIST.lng.toFixed(6)}`:'');}
+if(ent==='Entrega'){extra+=(v('fCep')?`\nCEP: ${v('fCep')}`:'')+`\nEndereço: ${[[v('fRua'),v('fNum')||(DIST&&DIST.fonte==='gps'?'':'s/n')].filter(Boolean).join(', '),v('fBairro'),v('fCidade')].filter(Boolean).join(' - ')||'ver localização'}`+(v('fRef')?`\nReferência: ${v('fRef')}`:'')+(DIST&&DIST.fonte==='gps'?`\nLocalização: https://maps.google.com/?q=${DIST.lat.toFixed(6)},${DIST.lng.toFixed(6)}`:'');}
 const txt='Olá! Quero fazer este pedido pelo site:\n'+Object.entries(C).map(([n,x])=>`• ${x.q}x ${n} (R$ ${x.p})`).join('\n')+`\nProdutos: ${br(t)}`+(fr?`\nEntrega: ${fr.v===null?'a combinar':(fr.v===0?'grátis':br(fr.v))}${fr.info?' ('+fr.info+')':''}`:'')+`\nTotal: ${br(totalF)}${fr&&fr.v===null?' + entrega':''}\n${ent}`+extra;
 send.href='https://wa.me/5585921616986?text='+encodeURIComponent(txt);if(!q)cart.classList.remove('on');}
 function ch(n,d){C[n].q+=d;if(C[n].q<=0)delete C[n];upd()}
 function openCart(){cart.classList.add('on')}
 document.addEventListener('change',e=>{if(e.target.name==='ent')upd()});
 // ===== ENTREGA POR KM =====
+const CIDADE_PADRAO = "Horizonte";
 const LOJA = {lat:-4.0984616, lng:-38.4896338}; // localização aproximada da loja (confirmar)
 const PRECO_KM = 2.00;      // R$ por km de carro (só ida)
 const TAXA_MINIMA = 5.00;   // taxa mínima
@@ -426,9 +498,17 @@ async function porRua(){const rua=fRua.value.trim(),cid=fCidade.value.trim();DIS
   if(!f){distMsg.textContent='Não achamos essa rua no mapa. Use "📍 Usar minha localização" ou a taxa será combinada no WhatsApp.';return;}
   await medir(f.geometry.coordinates[1],f.geometry.coordinates[0],'rua');}
  catch(e){if(my===geoSeq)distMsg.textContent='Não foi possível calcular agora. A taxa será combinada no WhatsApp.';}}
+async function enderecoGPS(lat,lng){let a=null;
+ try{const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=pt-BR&lat=${lat}&lon=${lng}`)).json();const x=j.address||{};
+  a={rua:x.road||x.pedestrian||x.residential,num:x.house_number,bairro:x.suburb||x.neighbourhood||x.quarter||x.city_district,cidade:x.town||x.city||x.village||x.municipality};}catch(e){}
+ if(!a||!a.rua){try{const j=await(await fetch(`https://photon.komoot.io/reverse?limit=1&lat=${lat}&lon=${lng}`)).json();const f=((j.features||[])[0]||{}).properties||{};
+  a={rua:f.street||(f.type==='street'?f.name:''),num:f.housenumber,bairro:f.district||f.locality,cidade:f.city};}catch(e){}}
+ if(a){if(a.rua)fRua.value=a.rua;if(a.num&&!fNum.value.trim())fNum.value=a.num;if(a.bairro&&!fBairro.value.trim())fBairro.value=a.bairro;if(a.cidade)fCidade.value=a.cidade;}
+ if(!fCidade.value.trim())fCidade.value=CIDADE_PADRAO;
+ fErro.style.display='none';gpsDica.hidden=false;upd();}
 gpsBtn.onclick=()=>{if(!navigator.geolocation){distMsg.textContent='Seu navegador não permite localização.';return;}
  distMsg.textContent='Pegando sua localização...';geoSeq++;
- navigator.geolocation.getCurrentPosition(p=>medir(p.coords.latitude,p.coords.longitude,'gps'),()=>{distMsg.textContent='Localização não autorizada. Preencha o CEP ou a taxa será combinada no WhatsApp.';},{enableHighAccuracy:true,timeout:15000});};
+ navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;medir(la,lo,'gps');enderecoGPS(la,lo);},()=>{distMsg.textContent='Localização não autorizada. Preencha o CEP ou a taxa será combinada no WhatsApp.';},{enableHighAccuracy:true,timeout:15000});};
 let cepSeq=0;
 async function buscaCep(){const d=fCep.value.replace(/\D/g,'');fCep.value=d.length>5?d.slice(0,5)+'-'+d.slice(5,8):d;if(d.length!==8){cepMsg.textContent='';return;}
  const my=++cepSeq;cepMsg.textContent='Buscando...';
@@ -444,7 +524,7 @@ const CK='rabak_cliente',CF=['fNome','fCep','fRua','fNum','fBairro','fCidade','f
 try{const d=JSON.parse(localStorage.getItem(CK)||'null');if(d)CF.forEach(k=>{if(d[k])document.getElementById(k).value=d[k]});}catch(e){}
 CF.forEach(k=>document.getElementById(k).addEventListener('input',()=>{fErro.style.display='none';upd();}));
 send.addEventListener('click',e=>{const ent=document.querySelector('input[name=ent]:checked').value;const v=id=>document.getElementById(id).value.trim();
-if(ent==='Entrega'&&(!v('fRua')||!v('fNum')||!v('fBairro'))){e.preventDefault();e.stopImmediatePropagation();fErro.style.display='block';return;}
+if(ent==='Entrega'&&!(DIST&&DIST.fonte==='gps')&&(!v('fRua')||!v('fNum')||!v('fBairro'))){e.preventDefault();e.stopImmediatePropagation();fErro.style.display='block';return;}
 if(fLembrar.checked){const d={};CF.forEach(k=>d[k]=v(k));localStorage.setItem(CK,JSON.stringify(d));}else localStorage.removeItem(CK);});
 document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const n=b.dataset.n;C[n]=C[n]||{p:b.dataset.p,i:b.dataset.i,q:0};C[n].q++;upd();b.textContent='✓ No carrinho';setTimeout(()=>b.textContent='🛒 Adicionar',900);});
 </script>
