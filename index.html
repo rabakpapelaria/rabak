@@ -129,6 +129,51 @@ footer b{color:#fff}
 .card{border-radius:16px}.ph{aspect-ratio:1/1}.body{padding:10px 10px 12px;gap:4px}.body h3{font-size:17px}.body p{font-size:13px;line-height:1.35}
 .ask{min-height:40px;font-size:13px;gap:5px;margin-top:6px;white-space:nowrap;padding:0 8px}.ask svg{width:15px;height:15px}.badge{font-size:11px;padding:3px 8px;right:8px;top:8px}
 .sec .lead{font-size:16px}.sec.band{padding-block:36px}}
+
+.demo{background:#111;color:#ffd60a;text-align:center;font-weight:800;padding:8px 12px;font-size:14px}
+.buy{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:30px;background:var(--blue);color:#fff;font-weight:800;border:0;font:inherit;font-weight:800;font-size:15px;cursor:pointer;width:100%}
+.ask.sec2{background:#eef2ff;color:var(--deep);min-height:38px;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(5,15,50,.6);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{background:#fff;color:var(--ink);width:min(520px,100%);border-radius:24px 24px 0 0;padding:22px 20px 26px;max-height:85vh;overflow:auto}
+.sheet h3{font-family:"Baloo 2",Arial,sans-serif;font-size:24px;margin:0 0 6px;color:var(--deep)}
+.sheet .x{float:right;border:0;background:#eef2ff;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.opt{display:flex;gap:10px;align-items:center;border:2px solid #e3e8f7;border-radius:16px;padding:12px;margin-top:10px;font-weight:700}
+.note{font-size:13px;color:#667;margin-top:12px}
+.cartbar{position:fixed;left:12px;right:96px;bottom:18px;z-index:31;background:var(--deep);color:#fff;border-radius:40px;padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 25px rgba(0,0,0,.35);font-weight:800;border:0;font:inherit;font-weight:800;cursor:pointer}
+.cartbar.on{display:flex}.cartbar span{white-space:nowrap}.cartbar{font-size:15px;padding:12px 16px}.cartbar b{color:var(--yellow)}
+.line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef}
+.line img{width:52px;height:52px;object-fit:cover;border-radius:10px}
+.line .n{flex:1;font-weight:700;font-size:15px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:32px;height:32px;border-radius:50%;border:0;background:#eef2ff;font-weight:800;font-size:18px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:14px 0 4px}
+.send{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:30px;background:var(--wa);color:#073b1d;font-weight:800;text-decoration:none;margin-top:12px;font-size:17px}
+.radio{display:flex;gap:10px;margin-top:10px}.radio label{flex:1;border:2px solid #e3e8f7;border-radius:14px;padding:10px;text-align:center;font-weight:700;cursor:pointer}.radio input{margin-right:6px}
+
+.myord{display:inline-flex;align-items:center;gap:6px;background:var(--yellow);color:var(--deep);border:0;font:inherit;font-weight:800;border-radius:30px;padding:9px 14px;min-height:44px;font-size:15px;cursor:pointer}
+nav .bar .right{display:flex;gap:8px;align-items:center}
+.ord{border:2px solid #e3e8f7;border-radius:16px;padding:12px 14px;margin-top:12px}
+.ord .otop{display:flex;justify-content:space-between;font-size:13px;color:#667;font-weight:700}
+.ord ul{margin:8px 0 6px;padding-left:18px}.ord .t{font-weight:800;text-align:right;color:var(--deep)}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:20px;padding:2px 8px;background:#eef2ff;color:var(--deep)}
+.clear{margin-top:14px;border:0;background:none;color:#c62828;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.add{margin-top:8px;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:30px;background:var(--blue);color:#fff;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;width:100%}
+@media(max-width:600px){.buy{min-height:40px;font-size:14px}.add{font-size:13px;min-height:38px}}
+
+.fld{display:block;margin-top:10px;font-weight:700;font-size:14px;color:var(--deep)}
+.fld input{display:block;width:100%;margin-top:4px;padding:11px 12px;border:2px solid #e3e8f7;border-radius:12px;font:inherit;font-size:16px;color:var(--ink);box-sizing:border-box}
+.fld input:focus{outline:none;border-color:var(--blue)}
+.fld small{font-weight:600;color:#889}
+.row2{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.lembrar{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;font-weight:600}
+.erro{color:#c62828;font-weight:800;font-size:14px;margin-top:10px;display:none}
+.frete{font-size:13px;color:#667;margin-top:8px}
+.sub{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:#556;margin-top:10px}.sub small{font-weight:600;color:#889}
+.cepmsg{align-self:end;font-size:13px;font-weight:700;color:#556;padding-bottom:12px}
+.gratis{color:#0b8a3e;font-weight:800}
+.resumo{background:#f4f7ff;border-radius:16px;padding:4px 14px 10px;margin-top:14px}
+.gps{margin-top:12px;width:100%;min-height:46px;border-radius:14px;border:2px dashed var(--blue);background:#f4f7ff;color:var(--deep);font:inherit;font-weight:800;font-size:15px;cursor:pointer}.gps small{font-weight:600;color:#667}
+#distMsg{font-weight:700;color:var(--deep)}
 </style>
 </head>
 <body>
@@ -138,7 +183,7 @@ footer b{color:#fff}
 <nav>
   <div class="bar">
     <a class="brand" href="#inicio"><img src="logo.webp" alt="">Rabak</a>
-    <a class="mini" href="https://wa.me/5585921616986" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
+    <div class="right"><button class="myord" onclick="abrirPedidos()">📦 <span>Meus pedidos</span></button><a class="mini" href="https://wa.me/5585921616986" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a></div>
   </div>
   <div class="chips">
     <a href="#escolar">Material escolar</a>
@@ -250,7 +295,7 @@ footer b{color:#fff}
 <script>
 {
   const WA = "5585921616986";
-  const MOSTRAR_PRECOS = false;
+  const MOSTRAR_PRECOS = true;
   const P = [
     {c:"escolar", img:"plush-gato", n:"Caderno de pelúcia", d:"Capa fofinha de pelúcia com gatinho bordado, em rosa, azul e lilás.", b:"Queridinho"},
     {c:"escolar", img:"caderno-flamingo", n:"Cadernos flamingo", d:"Capas estampadas com flamingos, para quem ama rosa."},
@@ -299,7 +344,7 @@ footer b{color:#fff}
           ${MOSTRAR_PRECOS && x.p ? `<span class="price"><small>R$</small>${x.p}</span>` : ""}
           ${x.b ? `<span class="badge">${esc(x.b)}</span>` : ""}</div>
         <div class="body"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
-          <a class="ask" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon}${MOSTRAR_PRECOS && x.p ? "Pedir no WhatsApp" : "Consultar preço"}</a></div>
+          ${x.p ? `<button class="add" data-n="${esc(x.n)}" data-p="${x.p}" data-i="${x.img}">🛒 Adicionar</button>` : `<a class="ask" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon}Consultar preço</a>`}</div>
       </article>`;
     }).join("");
   }
@@ -311,5 +356,108 @@ footer b{color:#fff}
   el.classList.toggle("fechado", !aberto);
 }
 </script>
+<button class="cartbar" id="cb" onclick="openCart()"><span>🛒 <span id="cq">0</span> itens</span><span>Ver · <b id="ct">R$ 0,00</b></span></button>
+<div class="modal" id="cart"><div class="sheet"><button class="x" onclick="cart.classList.remove('on')" aria-label="Fechar">✕</button>
+<h3>Seu pedido</h3><div id="lines"></div><label class="fld">Seu nome<input id="fNome" autocomplete="name" placeholder="Ex.: Maria Silva"></label>
+<div class="radio"><label><input type="radio" name="ent" value="Retirar na loja" checked>Retirar na loja</label><label><input type="radio" name="ent" value="Entrega">Entrega</label></div>
+<div id="addr" hidden>
+<div class="row2"><label class="fld">CEP<input id="fCep" inputmode="numeric" autocomplete="postal-code" placeholder="62880-000" maxlength="9"></label><span class="cepmsg" id="cepMsg"></span></div>
+<div class="row2"><label class="fld">Rua<input id="fRua" autocomplete="address-line1" placeholder="Ex.: Rua das Flores"></label><label class="fld">Número<input id="fNum" inputmode="numeric" placeholder="123"></label></div>
+<label class="fld">Bairro<input id="fBairro" placeholder="Ex.: Centro"></label>
+<label class="fld">Cidade<input id="fCidade" value="Horizonte" autocomplete="address-level2"></label>
+<label class="fld">Ponto de referência <small>(opcional)</small><input id="fRef" placeholder="Ex.: perto da praça"></label>
+<button type="button" class="gps" id="gpsBtn">📍 Usar minha localização <small>(mais preciso)</small></button>
+<p class="frete" id="distMsg"></p>
+<p class="frete"><b>Entrega:</b> R$ 2,00 por km de carro (mínimo R$ 5,00) · entrega grátis a partir de R$ 100 · até 15 km. O horário é combinado com a loja pelo WhatsApp.</p>
+</div>
+<div class="resumo"><div class="sub" id="subL"><span>Produtos</span><span id="st"></span></div>
+<div class="sub" id="frL" hidden><span>Entrega <small id="frInfo"></small></span><span id="ft"></span></div>
+<div class="tot"><span>Total</span><span id="tt"></span></div></div>
+<label class="lembrar"><input type="checkbox" id="fLembrar" checked> Lembrar meus dados neste aparelho</label>
+<p class="erro" id="fErro">Preencha a rua, o número e o bairro para a entrega.</p>
+<a class="send" id="send" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+<p class="note">O pedido chega pronto no WhatsApp da loja. O vendedor confirma os produtos e envia a chave Pix para pagamento.</p></div></div>
+<script>
+const C={};const num=p=>parseFloat(p.replace(',','.'));const br=v=>'R$ '+v.toFixed(2).replace('.',',');
+function upd(){let q=0,t=0;for(const k in C){q+=C[k].q;t+=C[k].q*num(C[k].p)}cq.textContent=q;ct.textContent=br(t);cb.classList.toggle('on',q>0);tt.textContent=br(t);
+lines.innerHTML=Object.entries(C).map(([n,x])=>`<div class="line"><img src="img/${x.i}.jpg" alt=""><span class="n">${n}<br><small>R$ ${x.p}</small></span><span class="qty"><button onclick="ch('${n}',-1)">−</button>${x.q}<button onclick="ch('${n}',1)">+</button></span></div>`).join('');
+const ent=document.querySelector('input[name=ent]:checked').value;addr.hidden=ent!=='Entrega';
+const fr=ent==='Entrega'?calcFrete(t):null;frL.hidden=!fr;st.textContent=br(t);
+if(fr){ft.innerHTML=fr.v===null?'a combinar':(fr.v===0?'<span class="gratis">Grátis</span>':br(fr.v));frInfo.textContent=fr.info?'('+fr.info+')':'';}
+const totalF=t+(fr&&fr.v?fr.v:0);tt.textContent=br(totalF)+(fr&&fr.v===null?' + entrega':'');
+const v=id=>document.getElementById(id).value.trim();
+let extra=v('fNome')?`\nNome: ${v('fNome')}`:'';
+if(ent==='Entrega'){extra+=(v('fCep')?`\nCEP: ${v('fCep')}`:'')+`\nEndereço: ${v('fRua')}, ${v('fNum')} - ${v('fBairro')}, ${v('fCidade')}`+(v('fRef')?`\nReferência: ${v('fRef')}`:'')+(DIST&&DIST.fonte==='gps'?`\nLocalização: https://maps.google.com/?q=${DIST.lat.toFixed(6)},${DIST.lng.toFixed(6)}`:'');}
+const txt='Olá! Quero fazer este pedido pelo site:\n'+Object.entries(C).map(([n,x])=>`• ${x.q}x ${n} (R$ ${x.p})`).join('\n')+`\nProdutos: ${br(t)}`+(fr?`\nEntrega: ${fr.v===null?'a combinar':(fr.v===0?'grátis':br(fr.v))}${fr.info?' ('+fr.info+')':''}`:'')+`\nTotal: ${br(totalF)}${fr&&fr.v===null?' + entrega':''}\n${ent}`+extra;
+send.href='https://wa.me/5585921616986?text='+encodeURIComponent(txt);if(!q)cart.classList.remove('on');}
+function ch(n,d){C[n].q+=d;if(C[n].q<=0)delete C[n];upd()}
+function openCart(){cart.classList.add('on')}
+document.addEventListener('change',e=>{if(e.target.name==='ent')upd()});
+// ===== ENTREGA POR KM =====
+const LOJA = {lat:-4.0984616, lng:-38.4896338}; // localização aproximada da loja (confirmar)
+const PRECO_KM = 2.00;      // R$ por km de carro (só ida)
+const TAXA_MINIMA = 5.00;   // taxa mínima
+const GRATIS_ACIMA = 100.00;// entrega grátis a partir deste valor (0 = desligado)
+const MAX_KM = 15;          // acima disso: a combinar
+// =========================================================================
+const norm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\b(rua|r|avenida|av|travessa|tv|de|da|do|das|dos)\b/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+let DIST=null; // {km, lat, lng, fonte}
+const brk=k=>k.toFixed(1).replace('.',',');
+function calcFrete(sub){
+ if(GRATIS_ACIMA&&sub>=GRATIS_ACIMA)return{v:0,info:'pedido acima de '+br(GRATIS_ACIMA)};
+ if(!DIST)return{v:null,info:'informe o CEP ou use a localização'};
+ if(DIST.km>MAX_KM)return{v:null,info:brk(DIST.km)+' km'};
+ return{v:Math.max(TAXA_MINIMA,Math.round(DIST.km*PRECO_KM*100)/100),info:brk(DIST.km)+' km'};}
+async function rota(lat,lng){const u=`https://router.project-osrm.org/route/v1/driving/${LOJA.lng},${LOJA.lat};${lng},${lat}?overview=false`;
+ const r=await fetch(u);const j=await r.json();if(j.code!=='Ok'||!j.routes||!j.routes[0])throw 0;return j.routes[0].distance/1000;}
+async function medir(lat,lng,fonte){distMsg.textContent='Calculando distância...';
+ try{const km=await rota(lat,lng);DIST={km,lat,lng,fonte};distMsg.textContent=`✓ ${brk(km)} km de carro até a loja`+(fonte==='gps'?' (pela sua localização)':' (aproximado pela rua)');}
+ catch(e){DIST=null;distMsg.textContent='Não foi possível calcular a distância agora. A taxa será combinada no WhatsApp.';}
+ upd();}
+let geoSeq=0;
+async function porRua(){const rua=fRua.value.trim(),cid=fCidade.value.trim();DIST=null;upd();if(!rua||!cid){distMsg.textContent='';return;}
+ const my=++geoSeq;distMsg.textContent='Procurando a rua no mapa...';
+ try{const u='https://photon.komoot.io/api/?limit=5&lat='+LOJA.lat+'&lon='+LOJA.lng+'&q='+encodeURIComponent(rua+' '+cid);
+  const j=await(await fetch(u)).json();if(my!==geoSeq)return;
+  const f=(j.features||[]).find(f=>norm(f.properties.name)===norm(rua)&&norm(f.properties.city||f.properties.county)===norm(cid));
+  if(!f){distMsg.textContent='Não achamos essa rua no mapa. Use "📍 Usar minha localização" ou a taxa será combinada no WhatsApp.';return;}
+  await medir(f.geometry.coordinates[1],f.geometry.coordinates[0],'rua');}
+ catch(e){if(my===geoSeq)distMsg.textContent='Não foi possível calcular agora. A taxa será combinada no WhatsApp.';}}
+gpsBtn.onclick=()=>{if(!navigator.geolocation){distMsg.textContent='Seu navegador não permite localização.';return;}
+ distMsg.textContent='Pegando sua localização...';geoSeq++;
+ navigator.geolocation.getCurrentPosition(p=>medir(p.coords.latitude,p.coords.longitude,'gps'),()=>{distMsg.textContent='Localização não autorizada. Preencha o CEP ou a taxa será combinada no WhatsApp.';},{enableHighAccuracy:true,timeout:15000});};
+let cepSeq=0;
+async function buscaCep(){const d=fCep.value.replace(/\D/g,'');fCep.value=d.length>5?d.slice(0,5)+'-'+d.slice(5,8):d;if(d.length!==8){cepMsg.textContent='';return;}
+ const my=++cepSeq;cepMsg.textContent='Buscando...';
+ let r=null;try{const x=await fetch('https://brasilapi.com.br/api/cep/v1/'+d);if(x.ok){const j=await x.json();r={rua:j.street,bairro:j.neighborhood,cidade:j.city};}}catch(e){}
+ if(!r){try{const x=await fetch('https://viacep.com.br/ws/'+d+'/json/');const j=await x.json();if(!j.erro)r={rua:j.logradouro,bairro:j.bairro,cidade:j.localidade};}catch(e){}}
+ if(my!==cepSeq)return;
+ if(!r){cepMsg.textContent='CEP não encontrado. Preencha abaixo.';upd();return;}
+ cepMsg.textContent='✓ Endereço encontrado';if(r.rua)fRua.value=r.rua;if(r.bairro)fBairro.value=r.bairro;if(r.cidade)fCidade.value=r.cidade;fNum.focus();
+ if(!DIST||DIST.fonte!=='gps')porRua();else upd();}
+fCep.addEventListener('input',buscaCep);
+let ruaT;[fRua,fCidade].forEach(el=>el.addEventListener('input',()=>{if(DIST&&DIST.fonte==='gps')return;clearTimeout(ruaT);ruaT=setTimeout(porRua,900);}));
+const CK='rabak_cliente',CF=['fNome','fCep','fRua','fNum','fBairro','fCidade','fRef'];
+try{const d=JSON.parse(localStorage.getItem(CK)||'null');if(d)CF.forEach(k=>{if(d[k])document.getElementById(k).value=d[k]});}catch(e){}
+CF.forEach(k=>document.getElementById(k).addEventListener('input',()=>{fErro.style.display='none';upd();}));
+send.addEventListener('click',e=>{const ent=document.querySelector('input[name=ent]:checked').value;const v=id=>document.getElementById(id).value.trim();
+if(ent==='Entrega'&&(!v('fRua')||!v('fNum')||!v('fBairro'))){e.preventDefault();e.stopImmediatePropagation();fErro.style.display='block';return;}
+if(fLembrar.checked){const d={};CF.forEach(k=>d[k]=v(k));localStorage.setItem(CK,JSON.stringify(d));}else localStorage.removeItem(CK);});
+document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const n=b.dataset.n;C[n]=C[n]||{p:b.dataset.p,i:b.dataset.i,q:0};C[n].q++;upd();b.textContent='✓ No carrinho';setTimeout(()=>b.textContent='🛒 Adicionar',900);});
+</script>
+<div class="modal" id="mp"><div class="sheet"><button class="x" onclick="mp.classList.remove('on')" aria-label="Fechar">✕</button>
+<h3>Meus pedidos</h3><p class="note" style="margin-top:0">Pedidos feitos neste celular. Para confirmar pagamento ou entrega, fale com a loja pelo WhatsApp.</p>
+<div id="mpList"></div><button class="clear" id="mpClear">Apagar histórico deste aparelho</button></div></div>
+<script>
+
+const KEY='rabak_pedidos';
+const getP=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+function salvarPedido(itens,tipo){const t=itens.reduce((s,x)=>s+x.q*parseFloat(x.p.replace(',','.')),0);const L=getP();L.unshift({d:new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),tipo,itens,t:t.toFixed(2).replace('.',',')});localStorage.setItem(KEY,JSON.stringify(L.slice(0,50)));}
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function abrirPedidos(){const L=getP();mpList.innerHTML=L.length?L.map(o=>`<div class="ord"><div class="otop"><span>${escH(o.d)}</span><span class="tag">${escH(o.tipo)}</span></div><ul>${o.itens.map(i=>`<li>${i.q}x ${escH(i.n)} · R$ ${escH(i.p)}</li>`).join('')}</ul><div class="t">Total: R$ ${escH(o.t)}</div></div>`).join(''):'<p style="font-weight:700">Você ainda não fez nenhum pedido neste aparelho.</p>';mpClear.style.display=L.length?'':'none';mp.classList.add('on');}
+mpClear.onclick=()=>{if(confirm('Apagar o histórico de pedidos deste aparelho?')){localStorage.removeItem(KEY);abrirPedidos();}};
+send.addEventListener('click',()=>{const it=Object.entries(C).map(([n,x])=>({n,p:x.p,q:x.q}));if(it.length)salvarPedido(it,'Carrinho · '+document.querySelector('input[name=ent]:checked').value);});
+</script>
+
 </body>
 </html>
