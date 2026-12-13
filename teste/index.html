@@ -382,6 +382,7 @@ send.addEventListener('click',()=>{const it=Object.entries(C).map(([n,x])=>({n,p
 // LINKS DE PAGAMENTO: coloque aqui "Nome do produto": "link do Mercado Pago"
 const LINKS = {
   "Tesoura escolar neon": "https://mpago.la/1QX83Mv",
+  "Tesoura escolar pastel": "https://mpago.la/1eHVmbD",
 };
 document.addEventListener('click',e=>{const b=e.target.closest('.buy');if(!b)return;if(LINKS[b.dataset.n]){window.open(LINKS[b.dataset.n],'_blank','noopener');return;}document.getElementById('pgItem').textContent=b.dataset.n+' · R$ '+b.dataset.p;document.getElementById('pg').classList.add('on');});
 document.addEventListener('click',e=>{const b=e.target.closest('.buy');if(b)salvarPedido([{n:b.dataset.n,p:b.dataset.p,q:1}],'Comprar agora (link)');});
