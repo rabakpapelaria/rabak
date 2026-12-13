@@ -158,7 +158,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 .ord ul{margin:8px 0 6px;padding-left:18px}.ord .t{font-weight:800;text-align:right;color:var(--deep)}
 .tag{display:inline-block;font-size:11px;font-weight:800;border-radius:20px;padding:2px 8px;background:#eef2ff;color:var(--deep)}
 .clear{margin-top:14px;border:0;background:none;color:#c62828;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
-.add{margin-top:6px;display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:30px;background:#e8fbef;color:#0b6b33;border:2px solid #25d366;font:inherit;font-weight:800;font-size:14px;cursor:pointer;width:100%}
+.add{margin-top:8px;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:30px;background:var(--blue);color:#fff;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;width:100%}
 @media(max-width:600px){.buy{min-height:40px;font-size:14px}.add{font-size:13px;min-height:38px}}
 </style>
 </head>
@@ -166,7 +166,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 
 <div class="top">Material escolar, artesanato, presentes e decoração em Horizonte – CE</div>
 
-<div class="demo">PÁGINA DE TESTE · Comprar agora (link de pagamento) ou carrinho (pedido pelo WhatsApp)</div>
+<div class="demo">PÁGINA DE TESTE · Pedido pelo carrinho, finalizado no WhatsApp</div>
 <nav>
   <div class="bar">
     <a class="brand" href="#inicio"><img src="../logo.webp" alt="">Rabak</a>
@@ -331,7 +331,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
           ${MOSTRAR_PRECOS && x.p ? `<span class="price"><small>R$</small>${x.p}</span>` : ""}
           ${x.b ? `<span class="badge">${esc(x.b)}</span>` : ""}</div>
         <div class="body"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
-          ${x.p ? `<button class="buy" data-n="${esc(x.n)}" data-p="${x.p}">Comprar agora</button><button class="add" data-n="${esc(x.n)}" data-p="${x.p}" data-i="${x.img}">+ Carrinho</button>` : `<a class="ask" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon}Consultar preço</a>`}</div>
+          ${x.p ? `<button class="add" data-n="${esc(x.n)}" data-p="${x.p}" data-i="${x.img}">🛒 Adicionar</button>` : `<a class="ask" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon}Consultar preço</a>`}</div>
       </article>`;
     }).join("");
   }
@@ -348,7 +348,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 <h3>Seu pedido</h3><div id="lines"></div><div class="tot"><span>Total</span><span id="tt"></span></div>
 <div class="radio"><label><input type="radio" name="ent" value="Retirar na loja" checked>Retirar na loja</label><label><input type="radio" name="ent" value="Entrega">Entrega</label></div>
 <a class="send" id="send" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
-<p class="note">O pedido chega pronto no WhatsApp da loja. O pagamento (Pix, cartão ou na retirada) é combinado na conversa.</p></div></div>
+<p class="note">O pedido chega pronto no WhatsApp da loja. O vendedor confirma os produtos e envia a chave Pix para pagamento.</p></div></div>
 <script>
 const C={};const num=p=>parseFloat(p.replace(',','.'));const br=v=>'R$ '+v.toFixed(2).replace('.',',');
 function upd(){let q=0,t=0;for(const k in C){q+=C[k].q;t+=C[k].q*num(C[k].p)}cq.textContent=q;ct.textContent=br(t);cb.classList.toggle('on',q>0);tt.textContent=br(t);
@@ -359,7 +359,7 @@ send.href='https://wa.me/5585921616986?text='+encodeURIComponent(txt);if(!q)cart
 function ch(n,d){C[n].q+=d;if(C[n].q<=0)delete C[n];upd()}
 function openCart(){cart.classList.add('on')}
 document.addEventListener('change',e=>{if(e.target.name==='ent')upd()});
-document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const n=b.dataset.n;C[n]=C[n]||{p:b.dataset.p,i:b.dataset.i,q:0};C[n].q++;upd();b.textContent='✓ No carrinho';setTimeout(()=>b.textContent='+ Carrinho',900);});
+document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const n=b.dataset.n;C[n]=C[n]||{p:b.dataset.p,i:b.dataset.i,q:0};C[n].q++;upd();b.textContent='✓ No carrinho';setTimeout(()=>b.textContent='🛒 Adicionar',900);});
 </script>
 <div class="modal" id="mp"><div class="sheet"><button class="x" onclick="mp.classList.remove('on')" aria-label="Fechar">✕</button>
 <h3>Meus pedidos</h3><p class="note" style="margin-top:0">Pedidos feitos neste celular. Para confirmar pagamento ou entrega, fale com a loja pelo WhatsApp.</p>
@@ -374,18 +374,6 @@ function abrirPedidos(){const L=getP();mpList.innerHTML=L.length?L.map(o=>`<div 
 mpClear.onclick=()=>{if(confirm('Apagar o histórico de pedidos deste aparelho?')){localStorage.removeItem(KEY);abrirPedidos();}};
 send.addEventListener('click',()=>{const it=Object.entries(C).map(([n,x])=>({n,p:x.p,q:x.q}));if(it.length)salvarPedido(it,'Carrinho · '+document.querySelector('input[name=ent]:checked').value);});
 </script>
-<div class="modal" id="pg"><div class="sheet"><button class="x" onclick="pg.classList.remove('on')" aria-label="Fechar">✕</button>
-<h3>Pagamento</h3><div id="pgItem" style="font-weight:700"></div>
-<div class="opt">💠 Pix · aprovação na hora</div><div class="opt">💳 Cartão de crédito · em até 3x</div><div class="opt">🧾 Boleto</div>
-<p class="note"><b>Link de pagamento ainda não cadastrado para este produto.</b> Quando o link for criado, o botão "Comprar" abre direto a página de pagamento. Depois do pagamento, o cliente combina retirada ou entrega pelo WhatsApp.</p></div></div>
-<script>
-// LINKS DE PAGAMENTO: coloque aqui "Nome do produto": "link do Mercado Pago"
-const LINKS = {
-  "Tesoura escolar neon": "https://mpago.la/1QX83Mv",
-  "Tesoura escolar pastel": "https://mpago.la/1eHVmbD",
-};
-document.addEventListener('click',e=>{const b=e.target.closest('.buy');if(!b)return;if(LINKS[b.dataset.n]){window.open(LINKS[b.dataset.n],'_blank','noopener');return;}document.getElementById('pgItem').textContent=b.dataset.n+' · R$ '+b.dataset.p;document.getElementById('pg').classList.add('on');});
-document.addEventListener('click',e=>{const b=e.target.closest('.buy');if(b)salvarPedido([{n:b.dataset.n,p:b.dataset.p,q:1}],'Comprar agora (link)');});
-</script>
+
 </body>
 </html>
