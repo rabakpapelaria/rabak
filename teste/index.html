@@ -169,6 +169,12 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 .lembrar{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;font-weight:600}
 .erro{color:#c62828;font-weight:800;font-size:14px;margin-top:10px;display:none}
 .frete{font-size:13px;color:#667;margin-top:8px}
+.sub{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:#556;margin-top:10px}.sub small{font-weight:600;color:#889}
+.cepmsg{align-self:end;font-size:13px;font-weight:700;color:#556;padding-bottom:12px}
+.gratis{color:#0b8a3e;font-weight:800}
+.resumo{background:#f4f7ff;border-radius:16px;padding:4px 14px 10px;margin-top:14px}
+.gps{margin-top:12px;width:100%;min-height:46px;border-radius:14px;border:2px dashed var(--blue);background:#f4f7ff;color:var(--deep);font:inherit;font-weight:800;font-size:15px;cursor:pointer}.gps small{font-weight:600;color:#667}
+#distMsg{font-weight:700;color:var(--deep)}
 </style>
 </head>
 <body>
@@ -354,16 +360,21 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 </script>
 <button class="cartbar" id="cb" onclick="openCart()"><span>🛒 <span id="cq">0</span> itens</span><span>Ver · <b id="ct">R$ 0,00</b></span></button>
 <div class="modal" id="cart"><div class="sheet"><button class="x" onclick="cart.classList.remove('on')" aria-label="Fechar">✕</button>
-<h3>Seu pedido</h3><div id="lines"></div><div class="tot"><span>Total</span><span id="tt"></span></div>
-<label class="fld">Seu nome<input id="fNome" autocomplete="name" placeholder="Ex.: Maria Silva"></label>
+<h3>Seu pedido</h3><div id="lines"></div><label class="fld">Seu nome<input id="fNome" autocomplete="name" placeholder="Ex.: Maria Silva"></label>
 <div class="radio"><label><input type="radio" name="ent" value="Retirar na loja" checked>Retirar na loja</label><label><input type="radio" name="ent" value="Entrega">Entrega</label></div>
 <div id="addr" hidden>
+<div class="row2"><label class="fld">CEP<input id="fCep" inputmode="numeric" autocomplete="postal-code" placeholder="62880-000" maxlength="9"></label><span class="cepmsg" id="cepMsg"></span></div>
 <div class="row2"><label class="fld">Rua<input id="fRua" autocomplete="address-line1" placeholder="Ex.: Rua das Flores"></label><label class="fld">Número<input id="fNum" inputmode="numeric" placeholder="123"></label></div>
 <label class="fld">Bairro<input id="fBairro" placeholder="Ex.: Centro"></label>
 <label class="fld">Cidade<input id="fCidade" value="Horizonte" autocomplete="address-level2"></label>
 <label class="fld">Ponto de referência <small>(opcional)</small><input id="fRef" placeholder="Ex.: perto da praça"></label>
-<p class="frete">A taxa e o horário da entrega são combinados com a loja pelo WhatsApp.</p>
+<button type="button" class="gps" id="gpsBtn">📍 Usar minha localização <small>(mais preciso)</small></button>
+<p class="frete" id="distMsg"></p>
+<p class="frete"><b>Valores de exemplo:</b> R$ 2,50 por km de carro (mínimo R$ 5,00) · entrega grátis a partir de R$ 100 · até 15 km. O horário é combinado com a loja pelo WhatsApp.</p>
 </div>
+<div class="resumo"><div class="sub" id="subL"><span>Produtos</span><span id="st"></span></div>
+<div class="sub" id="frL" hidden><span>Entrega <small id="frInfo"></small></span><span id="ft"></span></div>
+<div class="tot"><span>Total</span><span id="tt"></span></div></div>
 <label class="lembrar"><input type="checkbox" id="fLembrar" checked> Lembrar meus dados neste aparelho</label>
 <p class="erro" id="fErro">Preencha a rua, o número e o bairro para a entrega.</p>
 <a class="send" id="send" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
@@ -373,15 +384,62 @@ const C={};const num=p=>parseFloat(p.replace(',','.'));const br=v=>'R$ '+v.toFix
 function upd(){let q=0,t=0;for(const k in C){q+=C[k].q;t+=C[k].q*num(C[k].p)}cq.textContent=q;ct.textContent=br(t);cb.classList.toggle('on',q>0);tt.textContent=br(t);
 lines.innerHTML=Object.entries(C).map(([n,x])=>`<div class="line"><img src="../img/${x.i}.jpg" alt=""><span class="n">${n}<br><small>R$ ${x.p}</small></span><span class="qty"><button onclick="ch('${n}',-1)">−</button>${x.q}<button onclick="ch('${n}',1)">+</button></span></div>`).join('');
 const ent=document.querySelector('input[name=ent]:checked').value;addr.hidden=ent!=='Entrega';
+const fr=ent==='Entrega'?calcFrete(t):null;frL.hidden=!fr;st.textContent=br(t);
+if(fr){ft.innerHTML=fr.v===null?'a combinar':(fr.v===0?'<span class="gratis">Grátis</span>':br(fr.v));frInfo.textContent=fr.info?'('+fr.info+')':'';}
+const totalF=t+(fr&&fr.v?fr.v:0);tt.textContent=br(totalF)+(fr&&fr.v===null?' + entrega':'');
 const v=id=>document.getElementById(id).value.trim();
 let extra=v('fNome')?`\nNome: ${v('fNome')}`:'';
-if(ent==='Entrega'){extra+=`\nEndereço: ${v('fRua')}, ${v('fNum')} - ${v('fBairro')}, ${v('fCidade')}`+(v('fRef')?`\nReferência: ${v('fRef')}`:'');}
-const txt='Olá! Quero fazer este pedido pelo site:\n'+Object.entries(C).map(([n,x])=>`• ${x.q}x ${n} (R$ ${x.p})`).join('\n')+`\nTotal: ${br(t)}\n${ent}`+extra;
+if(ent==='Entrega'){extra+=(v('fCep')?`\nCEP: ${v('fCep')}`:'')+`\nEndereço: ${v('fRua')}, ${v('fNum')} - ${v('fBairro')}, ${v('fCidade')}`+(v('fRef')?`\nReferência: ${v('fRef')}`:'')+(DIST&&DIST.fonte==='gps'?`\nLocalização: https://maps.google.com/?q=${DIST.lat.toFixed(6)},${DIST.lng.toFixed(6)}`:'');}
+const txt='Olá! Quero fazer este pedido pelo site:\n'+Object.entries(C).map(([n,x])=>`• ${x.q}x ${n} (R$ ${x.p})`).join('\n')+`\nProdutos: ${br(t)}`+(fr?`\nEntrega: ${fr.v===null?'a combinar':(fr.v===0?'grátis':br(fr.v))}${fr.info?' ('+fr.info+')':''}`:'')+`\nTotal: ${br(totalF)}${fr&&fr.v===null?' + entrega':''}\n${ent}`+extra;
 send.href='https://wa.me/5585921616986?text='+encodeURIComponent(txt);if(!q)cart.classList.remove('on');}
 function ch(n,d){C[n].q+=d;if(C[n].q<=0)delete C[n];upd()}
 function openCart(){cart.classList.add('on')}
 document.addEventListener('change',e=>{if(e.target.name==='ent')upd()});
-const CK='rabak_cliente',CF=['fNome','fRua','fNum','fBairro','fCidade','fRef'];
+// ===== ENTREGA POR KM (VALORES DE EXEMPLO — trocar pelos da loja) =====
+const LOJA = {lat:-4.0984616, lng:-38.4896338}; // localização aproximada da loja (confirmar)
+const PRECO_KM = 2.50;      // R$ por km de carro (só ida)
+const TAXA_MINIMA = 5.00;   // taxa mínima
+const GRATIS_ACIMA = 100.00;// entrega grátis a partir deste valor (0 = desligado)
+const MAX_KM = 15;          // acima disso: a combinar
+// =========================================================================
+const norm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\b(rua|r|avenida|av|travessa|tv|de|da|do|das|dos)\b/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+let DIST=null; // {km, lat, lng, fonte}
+const brk=k=>k.toFixed(1).replace('.',',');
+function calcFrete(sub){
+ if(GRATIS_ACIMA&&sub>=GRATIS_ACIMA)return{v:0,info:'pedido acima de '+br(GRATIS_ACIMA)};
+ if(!DIST)return{v:null,info:'informe o CEP ou use a localização'};
+ if(DIST.km>MAX_KM)return{v:null,info:brk(DIST.km)+' km'};
+ return{v:Math.max(TAXA_MINIMA,Math.round(DIST.km*PRECO_KM*100)/100),info:brk(DIST.km)+' km'};}
+async function rota(lat,lng){const u=`https://router.project-osrm.org/route/v1/driving/${LOJA.lng},${LOJA.lat};${lng},${lat}?overview=false`;
+ const r=await fetch(u);const j=await r.json();if(j.code!=='Ok'||!j.routes||!j.routes[0])throw 0;return j.routes[0].distance/1000;}
+async function medir(lat,lng,fonte){distMsg.textContent='Calculando distância...';
+ try{const km=await rota(lat,lng);DIST={km,lat,lng,fonte};distMsg.textContent=`✓ ${brk(km)} km de carro até a loja`+(fonte==='gps'?' (pela sua localização)':' (aproximado pela rua)');}
+ catch(e){DIST=null;distMsg.textContent='Não foi possível calcular a distância agora. A taxa será combinada no WhatsApp.';}
+ upd();}
+let geoSeq=0;
+async function porRua(){const rua=fRua.value.trim(),cid=fCidade.value.trim();DIST=null;upd();if(!rua||!cid){distMsg.textContent='';return;}
+ const my=++geoSeq;distMsg.textContent='Procurando a rua no mapa...';
+ try{const u='https://photon.komoot.io/api/?limit=5&lat='+LOJA.lat+'&lon='+LOJA.lng+'&q='+encodeURIComponent(rua+' '+cid);
+  const j=await(await fetch(u)).json();if(my!==geoSeq)return;
+  const f=(j.features||[]).find(f=>norm(f.properties.name)===norm(rua)&&norm(f.properties.city||f.properties.county)===norm(cid));
+  if(!f){distMsg.textContent='Não achamos essa rua no mapa. Use "📍 Usar minha localização" ou a taxa será combinada no WhatsApp.';return;}
+  await medir(f.geometry.coordinates[1],f.geometry.coordinates[0],'rua');}
+ catch(e){if(my===geoSeq)distMsg.textContent='Não foi possível calcular agora. A taxa será combinada no WhatsApp.';}}
+gpsBtn.onclick=()=>{if(!navigator.geolocation){distMsg.textContent='Seu navegador não permite localização.';return;}
+ distMsg.textContent='Pegando sua localização...';geoSeq++;
+ navigator.geolocation.getCurrentPosition(p=>medir(p.coords.latitude,p.coords.longitude,'gps'),()=>{distMsg.textContent='Localização não autorizada. Preencha o CEP ou a taxa será combinada no WhatsApp.';},{enableHighAccuracy:true,timeout:15000});};
+let cepSeq=0;
+async function buscaCep(){const d=fCep.value.replace(/\D/g,'');fCep.value=d.length>5?d.slice(0,5)+'-'+d.slice(5,8):d;if(d.length!==8){cepMsg.textContent='';return;}
+ const my=++cepSeq;cepMsg.textContent='Buscando...';
+ let r=null;try{const x=await fetch('https://brasilapi.com.br/api/cep/v1/'+d);if(x.ok){const j=await x.json();r={rua:j.street,bairro:j.neighborhood,cidade:j.city};}}catch(e){}
+ if(!r){try{const x=await fetch('https://viacep.com.br/ws/'+d+'/json/');const j=await x.json();if(!j.erro)r={rua:j.logradouro,bairro:j.bairro,cidade:j.localidade};}catch(e){}}
+ if(my!==cepSeq)return;
+ if(!r){cepMsg.textContent='CEP não encontrado. Preencha abaixo.';upd();return;}
+ cepMsg.textContent='✓ Endereço encontrado';if(r.rua)fRua.value=r.rua;if(r.bairro)fBairro.value=r.bairro;if(r.cidade)fCidade.value=r.cidade;fNum.focus();
+ if(!DIST||DIST.fonte!=='gps')porRua();else upd();}
+fCep.addEventListener('input',buscaCep);
+let ruaT;[fRua,fCidade].forEach(el=>el.addEventListener('input',()=>{if(DIST&&DIST.fonte==='gps')return;clearTimeout(ruaT);ruaT=setTimeout(porRua,900);}));
+const CK='rabak_cliente',CF=['fNome','fCep','fRua','fNum','fBairro','fCidade','fRef'];
 try{const d=JSON.parse(localStorage.getItem(CK)||'null');if(d)CF.forEach(k=>{if(d[k])document.getElementById(k).value=d[k]});}catch(e){}
 CF.forEach(k=>document.getElementById(k).addEventListener('input',()=>{fErro.style.display='none';upd();}));
 send.addEventListener('click',e=>{const ent=document.querySelector('input[name=ent]:checked').value;const v=id=>document.getElementById(id).value.trim();
