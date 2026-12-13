@@ -174,6 +174,9 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 .resumo{background:#f4f7ff;border-radius:16px;padding:4px 14px 10px;margin-top:14px}
 .gps{margin-top:12px;width:100%;min-height:46px;border-radius:14px;border:2px dashed var(--blue);background:#f4f7ff;color:var(--deep);font:inherit;font-weight:800;font-size:15px;cursor:pointer}.gps small{font-weight:600;color:#667}
 #distMsg{font-weight:700;color:var(--deep)}
+[hidden]{display:none!important}
+#lines{clear:both}
+.qty button.rm{background:#ffe5e5;color:#c62828;font-size:15px}
 </style>
 </head>
 <body>
@@ -380,7 +383,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 <script>
 const C={};const num=p=>parseFloat(p.replace(',','.'));const br=v=>'R$ '+v.toFixed(2).replace('.',',');
 function upd(){let q=0,t=0;for(const k in C){q+=C[k].q;t+=C[k].q*num(C[k].p)}cq.textContent=q;ct.textContent=br(t);cb.classList.toggle('on',q>0);tt.textContent=br(t);
-lines.innerHTML=Object.entries(C).map(([n,x])=>`<div class="line"><img src="img/${x.i}.jpg" alt=""><span class="n">${n}<br><small>R$ ${x.p}</small></span><span class="qty"><button onclick="ch('${n}',-1)">−</button>${x.q}<button onclick="ch('${n}',1)">+</button></span></div>`).join('');
+lines.innerHTML=Object.entries(C).map(([n,x])=>`<div class="line"><img src="img/${x.i}.jpg" alt=""><span class="n">${n}<br><small>R$ ${x.p}</small></span><span class="qty"><button class="${x.q>1?'':'rm'}" onclick="ch('${n}',-1)" aria-label="${x.q>1?'Diminuir':'Remover'}">${x.q>1?'−':'✕'}</button>${x.q}<button onclick="ch('${n}',1)">+</button></span></div>`).join('');
 const ent=document.querySelector('input[name=ent]:checked').value;addr.hidden=ent!=='Entrega';
 const fr=ent==='Entrega'?calcFrete(t):null;frL.hidden=!fr;st.textContent=br(t);
 if(fr){ft.innerHTML=fr.v===null?'a combinar':(fr.v===0?'<span class="gratis">Grátis</span>':br(fr.v));frInfo.textContent=fr.info?'('+fr.info+')':'';}
