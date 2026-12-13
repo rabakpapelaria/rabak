@@ -373,13 +373,14 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 <label class="fld">Ponto de referência <small>(opcional)</small><input id="fRef" placeholder="Ex.: perto da praça"></label>
 <button type="button" class="gps" id="gpsBtn">📍 Usar minha localização <small>(mais preciso)</small></button>
 <p class="frete" id="distMsg"></p>
+<p class="frete" id="gpsDica" hidden>Endereço preenchido pela sua localização. Se puder, confira a rua e coloque o <b>número da casa</b> e o <b>bairro</b>.</p>
 <p class="frete"><b>Valores de exemplo:</b> R$ 2,00 por km de carro (mínimo R$ 5,00) · entrega grátis a partir de R$ 100 · até 15 km. O horário é combinado com a loja pelo WhatsApp.</p>
 </div>
 <div class="resumo"><div class="sub" id="subL"><span>Produtos</span><span id="st"></span></div>
 <div class="sub" id="frL" hidden><span>Entrega <small id="frInfo"></small></span><span id="ft"></span></div>
 <div class="tot"><span>Total</span><span id="tt"></span></div></div>
 <label class="lembrar"><input type="checkbox" id="fLembrar" checked> Lembrar meus dados neste aparelho</label>
-<p class="erro" id="fErro">Preencha a rua, o número e o bairro para a entrega.</p>
+<p class="erro" id="fErro">Preencha a rua, o número e o bairro, ou toque em "📍 Usar minha localização".</p>
 <a class="send" id="send" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
 <p class="note">O pedido chega pronto no WhatsApp da loja. O vendedor confirma os produtos e envia a chave Pix para pagamento.</p></div></div>
 <script>
@@ -392,13 +393,14 @@ if(fr){ft.innerHTML=fr.v===null?'a combinar':(fr.v===0?'<span class="gratis">Gr�
 const totalF=t+(fr&&fr.v?fr.v:0);tt.textContent=br(totalF)+(fr&&fr.v===null?' + entrega':'');
 const v=id=>document.getElementById(id).value.trim();
 let extra=v('fNome')?`\nNome: ${v('fNome')}`:'';
-if(ent==='Entrega'){extra+=(v('fCep')?`\nCEP: ${v('fCep')}`:'')+`\nEndereço: ${v('fRua')}, ${v('fNum')} - ${v('fBairro')}, ${v('fCidade')}`+(v('fRef')?`\nReferência: ${v('fRef')}`:'')+(DIST&&DIST.fonte==='gps'?`\nLocalização: https://maps.google.com/?q=${DIST.lat.toFixed(6)},${DIST.lng.toFixed(6)}`:'');}
+if(ent==='Entrega'){extra+=(v('fCep')?`\nCEP: ${v('fCep')}`:'')+`\nEndereço: ${[[v('fRua'),v('fNum')||(DIST&&DIST.fonte==='gps'?'':'s/n')].filter(Boolean).join(', '),v('fBairro'),v('fCidade')].filter(Boolean).join(' - ')||'ver localização'}`+(v('fRef')?`\nReferência: ${v('fRef')}`:'')+(DIST&&DIST.fonte==='gps'?`\nLocalização: https://maps.google.com/?q=${DIST.lat.toFixed(6)},${DIST.lng.toFixed(6)}`:'');}
 const txt='Olá! Quero fazer este pedido pelo site:\n'+Object.entries(C).map(([n,x])=>`• ${x.q}x ${n} (R$ ${x.p})`).join('\n')+`\nProdutos: ${br(t)}`+(fr?`\nEntrega: ${fr.v===null?'a combinar':(fr.v===0?'grátis':br(fr.v))}${fr.info?' ('+fr.info+')':''}`:'')+`\nTotal: ${br(totalF)}${fr&&fr.v===null?' + entrega':''}\n${ent}`+extra;
 send.href='https://wa.me/5585921616986?text='+encodeURIComponent(txt);if(!q)cart.classList.remove('on');}
 function ch(n,d){C[n].q+=d;if(C[n].q<=0)delete C[n];upd()}
 function openCart(){cart.classList.add('on')}
 document.addEventListener('change',e=>{if(e.target.name==='ent')upd()});
 // ===== ENTREGA POR KM (VALORES DE EXEMPLO — trocar pelos da loja) =====
+const CIDADE_PADRAO = "Horizonte";
 const LOJA = {lat:-4.0984616, lng:-38.4896338}; // localização aproximada da loja (confirmar)
 const PRECO_KM = 2.00;      // R$ por km de carro (só ida)
 const TAXA_MINIMA = 5.00;   // taxa mínima
@@ -428,9 +430,17 @@ async function porRua(){const rua=fRua.value.trim(),cid=fCidade.value.trim();DIS
   if(!f){distMsg.textContent='Não achamos essa rua no mapa. Use "📍 Usar minha localização" ou a taxa será combinada no WhatsApp.';return;}
   await medir(f.geometry.coordinates[1],f.geometry.coordinates[0],'rua');}
  catch(e){if(my===geoSeq)distMsg.textContent='Não foi possível calcular agora. A taxa será combinada no WhatsApp.';}}
+async function enderecoGPS(lat,lng){let a=null;
+ try{const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=pt-BR&lat=${lat}&lon=${lng}`)).json();const x=j.address||{};
+  a={rua:x.road||x.pedestrian||x.residential,num:x.house_number,bairro:x.suburb||x.neighbourhood||x.quarter||x.city_district,cidade:x.town||x.city||x.village||x.municipality};}catch(e){}
+ if(!a||!a.rua){try{const j=await(await fetch(`https://photon.komoot.io/reverse?limit=1&lat=${lat}&lon=${lng}`)).json();const f=((j.features||[])[0]||{}).properties||{};
+  a={rua:f.street||(f.type==='street'?f.name:''),num:f.housenumber,bairro:f.district||f.locality,cidade:f.city};}catch(e){}}
+ if(a){if(a.rua)fRua.value=a.rua;if(a.num&&!fNum.value.trim())fNum.value=a.num;if(a.bairro&&!fBairro.value.trim())fBairro.value=a.bairro;if(a.cidade)fCidade.value=a.cidade;}
+ if(!fCidade.value.trim())fCidade.value=CIDADE_PADRAO;
+ fErro.style.display='none';gpsDica.hidden=false;upd();}
 gpsBtn.onclick=()=>{if(!navigator.geolocation){distMsg.textContent='Seu navegador não permite localização.';return;}
  distMsg.textContent='Pegando sua localização...';geoSeq++;
- navigator.geolocation.getCurrentPosition(p=>medir(p.coords.latitude,p.coords.longitude,'gps'),()=>{distMsg.textContent='Localização não autorizada. Preencha o CEP ou a taxa será combinada no WhatsApp.';},{enableHighAccuracy:true,timeout:15000});};
+ navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;medir(la,lo,'gps');enderecoGPS(la,lo);},()=>{distMsg.textContent='Localização não autorizada. Preencha o CEP ou a taxa será combinada no WhatsApp.';},{enableHighAccuracy:true,timeout:15000});};
 let cepSeq=0;
 async function buscaCep(){const d=fCep.value.replace(/\D/g,'');fCep.value=d.length>5?d.slice(0,5)+'-'+d.slice(5,8):d;if(d.length!==8){cepMsg.textContent='';return;}
  const my=++cepSeq;cepMsg.textContent='Buscando...';
@@ -446,7 +456,7 @@ const CK='rabak_cliente',CF=['fNome','fCep','fRua','fNum','fBairro','fCidade','f
 try{const d=JSON.parse(localStorage.getItem(CK)||'null');if(d)CF.forEach(k=>{if(d[k])document.getElementById(k).value=d[k]});}catch(e){}
 CF.forEach(k=>document.getElementById(k).addEventListener('input',()=>{fErro.style.display='none';upd();}));
 send.addEventListener('click',e=>{const ent=document.querySelector('input[name=ent]:checked').value;const v=id=>document.getElementById(id).value.trim();
-if(ent==='Entrega'&&(!v('fRua')||!v('fNum')||!v('fBairro'))){e.preventDefault();e.stopImmediatePropagation();fErro.style.display='block';return;}
+if(ent==='Entrega'&&!(DIST&&DIST.fonte==='gps')&&(!v('fRua')||!v('fNum')||!v('fBairro'))){e.preventDefault();e.stopImmediatePropagation();fErro.style.display='block';return;}
 if(fLembrar.checked){const d={};CF.forEach(k=>d[k]=v(k));localStorage.setItem(CK,JSON.stringify(d));}else localStorage.removeItem(CK);});
 document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const n=b.dataset.n;C[n]=C[n]||{p:b.dataset.p,i:b.dataset.i,q:0};C[n].q++;upd();b.textContent='✓ No carrinho';setTimeout(()=>b.textContent='🛒 Adicionar',900);});
 </script>
