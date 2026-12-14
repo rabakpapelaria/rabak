@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rabak Papelaria e Variedades</title>
 <meta name="description" content="Rabak Papelaria & Variedades em Horizonte – CE: material escolar, arte e artesanato, presentes fofos e decoração. Rua Otacílio Viana de Lima, 58. Peça pelo WhatsApp.">
 <meta property="og:title" content="Rabak Papelaria & Variedades · Horizonte – CE">
 <meta property="og:description" content="Material escolar, artesanato, presentes fofos e decoração. Peça pelo WhatsApp!">
 <meta property="og:image" content="../img/pisca-pisca.jpg">
-<link rel="icon" href="logo.webp">
+<link rel="icon" href="../logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -76,6 +76,7 @@ nav .mini{display:inline-flex;align-items:center;gap:8px;background:var(--wa);co
 .s3{background:linear-gradient(180deg,#ffe3f1,#ffc6e2)}.s3 h2{color:#c2185b}.s3 .kicker{background:var(--pink);color:#fff}
 .s4{background:radial-gradient(circle at 20% 10%,#1d3ea8,#0b2a86 50%,#071c5c);color:#fff}.s4 h2{color:var(--yellow)}.s4 .kicker{background:#e53935;color:#fff}.s4 .lead{color:#dbe4ff}
 .s5{background:linear-gradient(180deg,#e3fbff,#b9efff)}.s5 h2{color:#00739a}.s5 .kicker{background:#00a8d6;color:#fff}
+.s7{background:linear-gradient(180deg,#e7fbef,#c3f0d5)}.s7 h2{color:#0b7a45}.s7 .kicker{background:#18a558;color:#fff}
 .s6{background:linear-gradient(180deg,#f3e8ff,#dcc6ff)}.s6 h2{color:#6a1fc2}.s6 .kicker{background:#8e3cf0;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:26px}
 
@@ -199,7 +200,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 
 <div class="top">Material escolar, artesanato, presentes e decoração em Horizonte – CE</div>
 
-<div class="demo">PÁGINA DE TESTE · Pedido pelo carrinho, finalizado no WhatsApp</div>
+<div class="demo">PÁGINA DE TESTE · Produtos novos para conferir</div>
 <nav>
   <div class="bar">
     <a class="brand" href="#inicio"><img src="../logo.webp" alt="">Rabak</a>
@@ -207,6 +208,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
   </div>
   <div class="chips">
     <a href="#escolar">Material escolar</a>
+    <a href="#escritorio">Escritório</a>
     <a href="#mochilas">Mochilas</a>
     <a href="#arte">Arte e artesanato</a>
     <a href="#fofuras">Fofuras e presentes</a>
@@ -245,8 +247,15 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 <section class="band sec s1" id="escolar"><div class="wrap">
   <span class="kicker">Volta às aulas</span>
   <h2>Material escolar</h2>
-  <p class="lead">Cadernos lindos, lápis de cor, tesouras e estojos para deixar a mochila completa.</p>
+  <p class="lead">Lápis de cor, canetinhas, apontadores, borrachas e tesouras para deixar a mochila completa.</p>
   <div class="grid" data-cat="escolar"></div>
+</div></section>
+
+<section class="band sec s7" id="escritorio"><div class="wrap">
+  <span class="kicker">Para o dia a dia</span>
+  <h2>Escritório e organização</h2>
+  <p class="lead">Calculadoras, perfuradores, blocos adesivos e clipes para o trabalho e os estudos.</p>
+  <div class="grid" data-cat="escritorio"></div>
 </div></section>
 
 <section class="band sec s5" id="mochilas"><div class="wrap">
@@ -322,42 +331,41 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
   const WA = "5585921616986";
   const MOSTRAR_PRECOS = true;
   const P = [
-    {c:"escolar", img:"plush-gato", n:"Caderno de pelúcia", d:"Capa fofinha de pelúcia com gatinho bordado, em rosa, azul e lilás.", b:"Queridinho"},
-    {c:"escolar", img:"caderno-flamingo", n:"Cadernos flamingo", d:"Capas estampadas com flamingos, para quem ama rosa."},
-    {c:"escolar", img:"caderno-dino", n:"Cadernos de dinossauro", d:"Para os pequenos exploradores: capas de dinossauro."},
-    {c:"escolar", img:"lapis-12", n:"Lápis de cor 12 cores", d:"Formato sextavado, cores vivas e macias."},
     {c:"escolar", img:"lapis-24", n:"Lápis de cor 24 cores", d:"Caixa grande, de madeira e não tóxico.", p:"19,99"},
     {c:"escolar", img:"tesoura-neon", n:"Tesoura escolar neon", d:"13 cm, em azul, amarelo, rosa e roxo.", p:"2,50"},
     {c:"escolar", img:"tesoura-pastel", n:"Tesoura escolar pastel", d:"13 cm, em tons pastel: azul, rosa, lilás e verde.", p:"3,50"},
-    {c:"escolar", img:"estojos", n:"Estojos de corações", d:"Brilhantes e com textura de corações, com zíper dourado."},
-    {c:"escolar", img:"caderno-anotacoes", n:"Caderno de anotações", d:"9x14 cm, 96 páginas pautadas, cantos arredondados e elástico."},
-    {c:"escolar", img:"calculadoras", n:"Calculadora colorida", d:"Teclas redondas e grandes, em amarelo, azul e branco.", b:"Novidade"},
-    {c:"mochilas", img:"mochila-rosa", n:"Kit mochila rosa", d:"Mochila de rodinhas, lancheira e estojo com personagem fofa.", b:"Queridinho"},
-    {c:"mochilas", img:"mochila-aranha", n:"Kit mochila aranha", d:"Mochila de rodinhas, lancheira e estojo em azul e vermelho."},
-    {c:"mochilas", img:"mochila-gato", n:"Kit mochila gato espacial", d:"Mochila de rodinhas, lancheira e estojo bem coloridos."},
-    {c:"mochilas", img:"mochila-astronauta", n:"Kit mochila astronauta", d:"Mochila de rodinhas com lancheira e estojo, tema espaço."},
-    {c:"mochilas", img:"mochila-gamer", n:"Kit mochila gamer", d:"Mochila de rodinhas, lancheira e estojo em 3D."},
-    {c:"arte", img:"massinha-soft", n:"Massinha soft 12 cores", d:"Super macia, à base de amido e atóxica."},
-    {c:"arte", img:"massinha-neon", n:"Massinha neon 6 cores", d:"Cores neon que não sujam as mãos. Atóxica."},
+    {c:"escolar", img:"canetinhas-12", n:"Canetinhas 12 cores", d:"Hidrográficas à base de água, tinta lavável e atóxica. Lyke Kids.", p:"9,00"},
+    {c:"escolar", img:"apontador-estampas", n:"Apontador com estampas", d:"Cilíndrico, com depósito. Estampas de unicórnio, astronauta, ursinhos e carros.", p:"5,70"},
+    {c:"escolar", img:"apontador-deposito", n:"Apontador com depósito", d:"Aponta lápis comum e jumbo. Cores sortidas. Gatte Kids.", p:"3,00"},
+    {c:"escolar", img:"apontador-metal", n:"Apontador de metal", d:"Apontador metálico com lâmina resistente. Lyke Kids.", p:"1,50"},
+    {c:"escolar", img:"apontador-simples", n:"Apontador simples", d:"Cores sortidas: vermelho, azul, amarelo e verde. Gatte Kids.", p:"1,00"},
+    {c:"escolar", img:"borracha-capa", n:"Borracha branca com capa", d:"Macia, sem PVC e não tóxica. Lyke Kids.", p:"1,80"},
+    {c:"escolar", img:"caneta-corretiva", n:"Caneta corretiva", d:"7 ml, ponta metálica e secagem rápida. Lyke.", p:"4,50"},
+    {c:"escolar", img:"fita-corretiva", n:"Fita corretiva", d:"8 m x 5 mm, secagem instantânea. Lyke.", p:"5,00"},
+    {c:"escritorio", img:"calc-prata", n:"Calculadora de mesa prata", d:"8 dígitos, teclas grandes e memória. Modelo KK-9838A.", p:"24,00"},
+    {c:"escritorio", img:"calc-preta", n:"Calculadora de mesa preta", d:"12 dígitos e visor grande. Modelo KK-837B.", p:"27,00"},
+    {c:"escritorio", img:"calc-2visores", n:"Calculadora com 2 visores", d:"12 dígitos, desliga sozinha. Karuida KK-6188.", p:"35,00"},
+    {c:"escritorio", img:"calc-colorida", n:"Calculadora colorida", d:"Teclas redondas em tons pastel, solar e pilha. Lilás ou rosa. Karuida.", p:"46,00"},
+    {c:"escritorio", img:"perfurador", n:"Perfurador de papel", d:"Fura até 12 folhas de uma vez. Lyke Office.", p:"15,50"},
+    {c:"escritorio", img:"perfurador-alicate", n:"Perfurador alicate", d:"1 furo de 6 mm, até 10 folhas. Lyke Office.", p:"10,00"},
+    {c:"escritorio", img:"bloco-adesivo-neon", n:"Bloco adesivo neon", d:"4 blocos de 100 folhas, 38 x 50 mm. Jocar Office.", p:"10,00"},
+    {c:"escritorio", img:"notes-color", n:"Bloco adesivo colorido", d:"200 folhas em 4 cores, 38 x 51 mm. BRW.", p:"7,10"},
+    {c:"escritorio", img:"notes-neon", n:"Marcador de página neon", d:"400 folhas em 4 cores neon, 19 x 76 mm. BRW.", p:"6,00"},
+    {c:"escritorio", img:"notes-beach", n:"Marcador de página pastel", d:"200 folhas em 4 tons pastel, 19 x 76 mm. BRW.", p:"5,70"},
+    {c:"escritorio", img:"clipes-neon", n:"Clipes coloridos neon", d:"Pacote de clipes em cores neon. Lyke Office.", p:"5,00"},
     {c:"arte", img:"palito-colorido", n:"Palito de picolé colorido", d:"Pacote com 100 unidades, ponta redonda.", p:"10,50"},
     {c:"arte", img:"palito-natural", n:"Palito de picolé natural", d:"Pacote com 100 unidades, ideal para artesanato.", p:"9,20"},
+    {c:"arte", img:"fineliner-pastel", n:"Fineliner pastel 6 cores", d:"Marcadores de ponta fina em tons pastel. Lyke.", p:"9,90"},
+    {c:"arte", img:"fineliner-neon", n:"Fineliner neon 6 cores", d:"Marcadores de ponta fina 0,4 mm em cores neon. Lyke.", p:"9,90"},
+    {c:"arte", img:"cola-quente-grossa", n:"Bastão de cola quente grosso", d:"11 mm x 30 cm, super transparente. Pacote de 170 g. Lyke.", p:"15,00"},
     {c:"fofuras", img:"canetas-display", n:"Canetas 10 cores com personagens", d:"Dez cores numa caneta só, com bonequinho no topo.", p:"10,00", b:"Sucesso"},
-    {c:"fofuras", img:"chaveiros", n:"Chaveiros de personagens", d:"Muitos modelos de desenhos, heróis e bichinhos."},
     {c:"fofuras", img:"ursinhos", n:"Chaveiro de ursinho", d:"Ursinho de pelúcia com lacinho, em rosa, branco e caramelo.", p:"9,00"},
-    {c:"fofuras", img:"lapis-coracao", n:"Lápis com borracha de coração", d:"Lápis decorado com ponteira de coração e flor."},
-    {c:"festas", img:"baloes", n:"Balões metalizados", d:"Letras e números em dourado, prata, rosa e rosé.", b:"Muitas opções"},
     {c:"festas", img:"cortina", n:"Cortina metalizada", d:"Cortina de franjas brilhantes para o painel da festa.", p:"11,00"},
     {c:"natal", img:"pisca-pisca", n:"Pisca-pisca LED", d:"100 LEDs coloridos, 8 funções, 9 metros.", p:"13,00", b:"Oferta"},
-    {c:"natal", img:"arvore", n:"Árvore de Natal", d:"Árvore verde clássica, pronta para enfeitar."},
-    {c:"natal", img:"bolas-vermelhas", n:"Bolas de Natal vermelhas", d:"Pacote com 6 bolas, lisas e com glitter."},
-    {c:"natal", img:"bolinhas-tubo", n:"Mini bolinhas no tubo", d:"Tubo com bolinhas douradas ou vermelhas."},
     {c:"natal", img:"estrelas", n:"Estrela vermelha", d:"Enfeite de estrela vazada para a árvore.", p:"7,90"},
-    {c:"natal", img:"sinos", n:"Sinos dourados", d:"Sinos com laço vermelho, folhagem e renas."},
     {c:"natal", img:"flores-natal", n:"Flores natalinas", d:"Kit com 3 flores com glitter, dourado ou vermelho.", p:"8,90"},
     {c:"natal", img:"fitas-natal", n:"Fitas natalinas", d:"Fitas com brilho em dourado, vermelho e prata.", p:"8,90"},
-    {c:"natal", img:"mini-presentes", n:"Mini presentes", d:"6 caixinhas metalizadas para pendurar na árvore."},
-    {c:"natal", img:"boneco-neve", n:"Boneco de neve", d:"Enfeite fofinho com gorro colorido.", p:"7,90"},
-    {c:"natal", img:"noel-tambor", n:"Papai Noel no tambor", d:"Enfeite de Papai Noel sobre tamborzinho dourado."}
+    {c:"natal", img:"boneco-neve", n:"Boneco de neve", d:"Enfeite fofinho com gorro colorido.", p:"7,90"}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const waIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
@@ -372,6 +380,13 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
           ${x.p ? `<button class="add" data-n="${esc(x.n)}" data-p="${x.p}" data-i="${x.img}">🛒 Adicionar</button>` : `<a class="ask" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon}Consultar preço</a>`}</div>
       </article>`;
     }).join("");
+  }
+  // seção sem produtos fica escondida (e some do menu) até ter produto de novo
+  for (const g of document.querySelectorAll(".grid")) {
+    if (g.children.length) continue;
+    const sec = g.closest("section"); if (!sec) continue;
+    sec.hidden = true;
+    document.querySelectorAll(`a[href="#${sec.id}"]`).forEach(a => a.hidden = true);
   }
   const el = document.getElementById("hoje");
   const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Fortaleza" }));
@@ -444,7 +459,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 <button type="button" class="gps" id="gpsBtn">📍 Usar minha localização <small>(mais preciso)</small></button>
 <p class="frete" id="distMsg"></p>
 <p class="frete" id="gpsDica" hidden>Endereço preenchido pela sua localização. Se puder, confira a rua e coloque o <b>número da casa</b> e o <b>bairro</b>.</p>
-<p class="frete"><b>Valores de exemplo:</b> R$ 2,00 por km de carro (mínimo R$ 5,00) · entrega grátis a partir de R$ 100 · até 15 km. O horário é combinado com a loja pelo WhatsApp.</p>
+<p class="frete"><b>Entrega:</b> R$ 2,00 por km de carro (mínimo R$ 5,00) · entrega grátis a partir de R$ 100 · até 15 km. O horário é combinado com a loja pelo WhatsApp.</p>
 </div>
 <div class="resumo"><div class="sub" id="subL"><span>Produtos</span><span id="st"></span></div>
 <div class="sub" id="frL" hidden><span>Entrega <small id="frInfo"></small></span><span id="ft"></span></div>
@@ -469,7 +484,7 @@ send.href='https://wa.me/5585921616986?text='+encodeURIComponent(txt);if(!q)cart
 function ch(n,d){C[n].q+=d;if(C[n].q<=0)delete C[n];upd()}
 function openCart(){cart.classList.add('on')}
 document.addEventListener('change',e=>{if(e.target.name==='ent')upd()});
-// ===== ENTREGA POR KM (VALORES DE EXEMPLO — trocar pelos da loja) =====
+// ===== ENTREGA POR KM =====
 const CIDADE_PADRAO = "Horizonte";
 const LOJA = {lat:-4.0984616, lng:-38.4896338}; // localização aproximada da loja (confirmar)
 const PRECO_KM = 2.00;      // R$ por km de carro (só ida)
