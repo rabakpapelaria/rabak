@@ -167,6 +167,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 .pick.big{background:var(--blue);min-height:52px;font-size:17px;margin-top:16px}
 @media(max-width:600px){.pick{font-size:13px;min-height:38px}.pick.big{font-size:16px;min-height:50px}}
 .optop{display:flex;gap:12px;align-items:center;margin:8px 0 4px}.optop img{width:72px;height:90px;object-fit:cover;border-radius:12px;flex:none}.optop p{margin:0;font-size:14px;color:#556}
+.oppreco{display:inline-block;background:var(--yellow);color:var(--deep);border-radius:10px;padding:1px 8px;font-size:16px}
 .oplab{font-weight:800;color:var(--deep);font-size:14px;margin:14px 0 8px}
 .ophint{font-size:13px;color:#556;margin:6px 0 0;min-height:1.2em}
 .cores{display:flex;flex-wrap:wrap;gap:8px}.cores.lista{display:block}
@@ -281,21 +282,21 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 <section class="band sec s2" id="arte"><div class="wrap">
   <span class="kicker">Mãos à obra</span>
   <h2>Arte e artesanato</h2>
-  <p class="lead">Giz de cera, tinta guache, massinha e cola quente para trabalhos da escola, pré-escola e artesanato em casa.</p>
+  <p class="lead">Giz de cera, tinta guache, massinha, cola quente, EVA e TNT para trabalhos da escola, pré-escola e artesanato em casa.</p>
   <div class="grid" data-cat="arte"></div>
 </div></section>
 
 <section class="band sec s3" id="fofuras"><div class="wrap">
   <span class="kicker">Para presentear</span>
   <h2>Fofuras e presentes</h2>
-  <p class="lead">Chaveiros, canetas e lápis fofos, perfeitos para presentear ou se dar um mimo.</p>
+  <p class="lead">Chaveiros, canetas, lápis fofos e patinete, perfeitos para presentear ou se dar um mimo.</p>
   <div class="grid" data-cat="fofuras"></div>
 </div></section>
 
 <section class="band sec s6" id="festas"><div class="wrap">
   <span class="kicker">Hora da festa</span>
   <h2>Artigos de festa</h2>
-  <p class="lead">Balões metalizados, cortinas brilhantes, tiaras de fantasia e saquinhos para lembrancinhas.</p>
+  <p class="lead">Balões metalizados, velas de número, faixas de aniversário, cortinas brilhantes, tiaras de fantasia e saquinhos para lembrancinhas.</p>
   <div class="grid" data-cat="festas"></div>
 </div></section>
 
@@ -335,7 +336,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 <a class="float" href="https://wa.me/5585921616986" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
 <div class="modal" id="opm" role="dialog" aria-modal="true" aria-labelledby="opT"><div class="sheet"><button class="x" id="opX" aria-label="Fechar">✕</button>
-<h3 id="opT"></h3><div class="optop"><img id="opImg" alt=""><p>Escolha do seu jeito e coloque no carrinho. O preço é confirmado pela loja no WhatsApp, junto com o pedido.</p></div>
+<h3 id="opT"></h3><div class="optop"><img id="opImg" alt=""><p id="opInfo"></p></div>
 <div id="opNum"><label class="fld">Qual número?<input id="opN" inputmode="numeric" maxlength="3" placeholder="Ex.: 25" autocomplete="off"></label><p class="ophint" id="opHint"></p></div>
 <p class="oplab" id="opCorLab"></p><div class="cores" id="opCores"></div>
 <div class="opq" id="opQ"><span>Quantidade</span><span class="qty"><button type="button" data-d="-1" aria-label="Diminuir">−</button><b id="opQv">1</b><button type="button" data-d="1" aria-label="Aumentar">+</button></span></div>
@@ -452,15 +453,26 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
     {c:"arte", img:"massinha-utiguti", n:"Massinha soft Uti Guti 12 cores", d:"180 g, super macia, à base de amido e não mancha.", p:"9,00"},
     {c:"arte", img:"meleka-neon", n:"Meleka neon 130 g", d:"Geleca em cores neon, não tóxica. Planetoys.", p:"9,90"},
     {c:"arte", img:"cola-isopor", n:"Cola para isopor e EVA", d:"Frasco de 90 g. Koala, da Delta.", p:"7,50"},
-    {c:"arte", img:"eva-lyke", n:"Placa de EVA Lyke", d:"Escolha as cores e quantas placas de cada. Preço confirmado no WhatsApp.", op:{t:"cor", nome:"Placa de EVA Lyke", cores:["Vermelho","Verde","Azul","Azul claro","Roxo","Marrom","Laranja","Dourado","Pink","Prata","Preto","Branco"]}},
-    {c:"arte", img:"eva-placas", n:"Placa de EVA grande", d:"Escolha as cores e quantas placas de cada. Preço confirmado no WhatsApp.", op:{t:"cor", nome:"Placa de EVA grande", cores:["Verde limão","Verde","Amarelo","Laranja","Rosa","Pink","Vermelho","Azul claro","Branco","Cinza","Preto"]}},
+    {c:"arte", img:"eva-lyke", n:"Placa de EVA Lyke", d:"Escolha as cores e quantas placas de cada. Preço confirmado no WhatsApp.", op:{t:"cor", nome:"Placa de EVA Lyke", q:"quantas placas de cada", cores:["Vermelho","Verde","Azul","Azul claro","Roxo","Marrom","Laranja","Dourado","Pink","Prata","Preto","Branco"]}},
+    {c:"arte", img:"eva-placas", n:"Placa de EVA grande", d:"Escolha as cores e quantas placas de cada. Preço confirmado no WhatsApp.", op:{t:"cor", nome:"Placa de EVA grande", q:"quantas placas de cada", cores:["Verde limão","Verde","Amarelo","Laranja","Rosa","Pink","Vermelho","Azul claro","Branco","Cinza","Preto"]}},
+    {c:"arte", img:"tnt", n:"TNT por metro", d:"Várias cores. O preço é do metro.", p:"2,50", op:{t:"cor", nome:"TNT (metro)", q:"quantos metros de cada", pu:"o metro", cores:["Rosa","Preto","Azul claro","Amarelo ouro","Branco","Marrom","Pink","Vermelho","Verde","Amarelo","Laranja","Azul","Lilás"]}},
     {c:"fofuras", img:"canetas-display", n:"Canetas 10 cores com personagens", d:"Dez cores numa caneta só, com bonequinho no topo.", p:"10,00", b:"Sucesso"},
     {c:"fofuras", img:"chaveiros", n:"Chaveiros de personagens", d:"Muitos modelos de desenhos, heróis e bichinhos.", p:"14,00"},
     {c:"fofuras", img:"ursinhos", n:"Chaveiro de ursinho", d:"Ursinho de pelúcia com lacinho, em rosa, branco e caramelo.", p:"9,00"},
     {c:"fofuras", img:"lapis-coracao", n:"Lápis com borracha de coração", d:"Lápis decorado com ponteira de coração e flor.", p:"4,00"},
+    {c:"fofuras", img:"patinete", n:"Patinete infantil", d:"Disponível em rosa ou azul.", p:"90,00", op:{t:"cor", nome:"Patinete infantil", q:"quantos de cada", bt:"🎨 Escolher cor", cores:["Rosa","Azul"]}},
     {c:"festas", img:"baloes", n:"Balão metalizado de número", d:"Escolha o número e a cor: dourado, prata, rosa ou rosé. Preço confirmado no WhatsApp.", b:"Personalize", op:{t:"num", nome:"Balão metalizado número", u:"balão", us:"balões", cores:["Dourado","Prata","Rosa","Rosé"]}},
     {c:"festas", img:"velas-numero", n:"Vela de aniversário de número", d:"Escolha o número e a cor: rosa, azul, dourada ou prata. Preço confirmado no WhatsApp.", b:"Personalize", op:{t:"num", nome:"Vela de aniversário número", u:"vela", us:"velas", cores:["Rosa","Azul","Dourada","Prata"]}},
+    {c:"festas", img:"balao-parabens", n:"Balão Parabéns", d:"8 balões metalizados de letras com cerca de 40 cm. Azul ou pink.", p:"28,70", op:{t:"cor", nome:"Balão Parabéns", q:"quantos de cada", bt:"🎨 Escolher cor", cores:["Azul","Pink"]}},
+    {c:"festas", img:"balao-feliz-aniversario", n:"Balão Feliz Aniversário", d:"16 balões metalizados de letras com cerca de 40 cm. Azul ou pink.", p:"40,00", op:{t:"cor", nome:"Balão Feliz Aniversário", q:"quantos de cada", bt:"🎨 Escolher cor", cores:["Azul","Pink"]}},
+    {c:"festas", img:"faixa-aniversario-colorida", n:"Faixa Feliz Aniversário colorida", d:"Letras coloridas com franja prateada, para pendurar.", p:"17,40"},
+    {c:"festas", img:"faixa-aniversario-rose", n:"Faixa Feliz Aniversário rosé", d:"Letras em rosé, para pendurar.", p:"17,40"},
+    {c:"festas", img:"balao-coracao-25", n:"Balão coração vermelho 25 cm", d:"Balão metalizado de 10 polegadas. 1 unidade.", p:"6,50"},
+    {c:"festas", img:"balao-coracao-14", n:"Balão coração vermelho 14 cm", d:"Balão metalizado de 5,5 polegadas. Pacote com 3.", p:"5,10"},
+    {c:"festas", img:"balao-globo", n:"Balão globo 56 cm", d:"Balão metalizado redondo, com estampa de globo espelhado.", p:"16,00"},
     {c:"festas", img:"cortina", n:"Cortina metalizada", d:"Cortina de franjas brilhantes para o painel da festa.", p:"11,00"},
+    {c:"festas", img:"cortina-coracoes", n:"Cortina de corações metalizada", d:"Vermelha, 1 x 2 m.", p:"15,00"},
+    {c:"festas", img:"cortina-arco-iris", n:"Cortina de franja arco-íris", d:"Franjas metalizadas coloridas, 1 x 2 m.", p:"13,00"},
     {c:"festas", img:"saquinho-segplast", n:"Saquinho plástico 5 x 20 cm", d:"Pacote com 100 unidades, embalagem para alimentos. Segplast.", p:"2,30"},
     {c:"festas", img:"saco-adesivo-4x6", n:"Saco adesivo 4 x 6 cm", d:"Transparente, com aba adesiva. Pacote com 100. Cromus.", p:"6,30"},
     {c:"festas", img:"saco-cromus-8x8", n:"Saco adesivo 8 x 8 cm", d:"Transparente, com aba adesiva. Cromus.", p:"14,00"},
@@ -485,6 +497,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const waIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
+  const opBt = x => x.op.bt || (x.op.t==="num" ? "✨ Escolher número" : "🎨 Escolher cores");
   for (const g of document.querySelectorAll(".grid")) {
     g.innerHTML = P.filter(x => x.c === g.dataset.cat).map(x => {
       const msg = encodeURIComponent("Olá! Vi no site e tenho interesse em: " + x.n);
@@ -493,7 +506,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
           ${MOSTRAR_PRECOS && x.p ? `<span class="price"><small>R$</small>${x.p}</span>` : ""}
           ${x.b ? `<span class="badge">${esc(x.b)}</span>` : ""}</div>
         <div class="body"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
-          ${x.op ? `<button class="pick" data-k="${x.img}">${x.op.t==="num"?"✨ Escolher número":"🎨 Escolher cores"}</button>` : x.p ? `<button class="add" data-n="${esc(x.n)}" data-p="${x.p}" data-i="${x.img}">🛒 Adicionar</button>` : `<a class="ask" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon}Consultar preço</a>`}</div>
+          ${x.op ? `<button class="pick" data-k="${x.img}">${opBt(x)}</button>` : x.p ? `<button class="add" data-n="${esc(x.n)}" data-p="${x.p}" data-i="${x.img}">🛒 Adicionar</button>` : `<a class="ask" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon}Consultar preço</a>`}</div>
       </article>`;
     }).join("");
   }
@@ -512,14 +525,15 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
   el.classList.toggle("fechado", !aberto);
 
   // ===== escolher número / cores (produtos sem preço fixo) =====
-  const COR={"Dourado":"linear-gradient(135deg,#f7e08a,#c9a227)","Dourada":"linear-gradient(135deg,#f7e08a,#c9a227)","Prata":"linear-gradient(135deg,#f4f4f4,#9e9e9e)","Rosé":"linear-gradient(135deg,#f6d1c1,#c98b7a)","Rosa":"#ff8fc1","Azul":"#2f6fd6","Azul claro":"#7cc8f2","Vermelho":"#e53935","Verde":"#2e9e4f","Verde limão":"#b5e61d","Amarelo":"#ffd60a","Laranja":"#ff8c1a","Pink":"#ff2d95","Roxo":"#8e44ad","Marrom":"#6d4c41","Branco":"#fff","Cinza":"#9e9e9e","Preto":"#222"};
+  const COR={"Dourado":"linear-gradient(135deg,#f7e08a,#c9a227)","Dourada":"linear-gradient(135deg,#f7e08a,#c9a227)","Prata":"linear-gradient(135deg,#f4f4f4,#9e9e9e)","Rosé":"linear-gradient(135deg,#f6d1c1,#c98b7a)","Rosa":"#ff8fc1","Azul":"#2f6fd6","Azul claro":"#7cc8f2","Vermelho":"#e53935","Verde":"#2e9e4f","Verde limão":"#b5e61d","Amarelo":"#ffd60a","Laranja":"#ff8c1a","Pink":"#ff2d95","Roxo":"#8e44ad","Marrom":"#6d4c41","Branco":"#fff","Cinza":"#9e9e9e","Preto":"#222","Amarelo ouro":"#ffb703","Lilás":"#b39ddb"};
   const opm=document.getElementById('opm'),opCores=document.getElementById('opCores'),opN=document.getElementById('opN'),opErr=document.getElementById('opErr');
   let OP=null,opCor=null,opQtd=1,opMap={};
   function opMsg(t){opErr.textContent=t;opErr.style.display=t?'block':'none';}
   function abrirOp(key){const x=P.find(y=>y.img===key);if(!x||!x.op)return;OP=x;opCor=null;opQtd=1;opMap={};const num=x.op.t==='num';
     document.getElementById('opT').textContent=x.n;document.getElementById('opImg').src='../img/'+x.img+'.jpg';
     document.getElementById('opNum').hidden=!num;document.getElementById('opQ').hidden=!num;opN.value='';document.getElementById('opHint').textContent='';document.getElementById('opQv').textContent='1';
-    document.getElementById('opCorLab').textContent=num?'Escolha a cor':'Escolha as cores e quantas placas de cada';
+    document.getElementById('opCorLab').textContent=num?'Escolha a cor':'Escolha as cores e '+(x.op.q||'quantos de cada');
+    document.getElementById('opInfo').innerHTML=x.p?`<b class="oppreco">R$ ${x.p}</b> ${esc(x.op.pu||'cada')}. Escolha e coloque no carrinho.`:'Escolha do seu jeito e coloque no carrinho. O preço é confirmado pela loja no WhatsApp, junto com o pedido.';
     opCores.className=num?'cores':'cores lista';
     opCores.innerHTML=x.op.cores.map(c=>num?`<button type="button" class="cor" data-c="${esc(c)}" aria-pressed="false"><i style="background:${COR[c]||'#ccc'}"></i>${esc(c)}</button>`
       :`<div class="corq"><i style="background:${COR[c]||'#ccc'}"></i><span class="cn">${esc(c)}</span><span class="qty"><button type="button" data-c="${esc(c)}" data-d="-1" aria-label="Menos ${esc(c)}">−</button><b data-v="${esc(c)}">0</b><button type="button" data-c="${esc(c)}" data-d="1" aria-label="Mais ${esc(c)}">+</button></span></div>`).join('');
@@ -535,7 +549,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
   document.getElementById('opAdd').addEventListener('click',()=>{if(!OP)return;const o=OP.op,it=[];
     if(o.t==='num'){if(!opN.value){opMsg('Digite o número.');opN.focus();return;}if(!opCor){opMsg('Escolha a cor.');return;}it.push([`${o.nome} ${opN.value} · ${opCor}`,opQtd]);}
     else{for(const c of o.cores)if(opMap[c]>0)it.push([`${o.nome} · ${c}`,opMap[c]]);if(!it.length){opMsg('Escolha pelo menos uma cor no botão +.');return;}}
-    for(const[n,q]of it){C[n]=C[n]||{p:'',i:OP.img,q:0};C[n].q+=q;}upd();fecharOp();openCart();});
+    for(const[n,q]of it){C[n]=C[n]||{p:OP.p||'',i:OP.img,q:0};C[n].q+=q;}upd();fecharOp();openCart();});
   document.addEventListener('click',e=>{const b=e.target.closest('.pick[data-k]');if(!b)return;if(lbAberto)history.back();abrirOp(b.dataset.k);});
   document.getElementById('opX').addEventListener('click',fecharOp);
   opm.addEventListener('click',e=>{if(e.target===opm)fecharOp();});
@@ -548,7 +562,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
     lbImg.src='../img/'+x.img+'.jpg';lbImg.alt=x.n;zReset();
     document.getElementById('lbN').textContent=x.n;document.getElementById('lbD').textContent=x.d;
     const msg=encodeURIComponent("Olá! Vi no site e tenho interesse em: "+x.n);
-    document.getElementById('lbRow').innerHTML=(MOSTRAR_PRECOS&&x.p?`<span class="lbpreco">R$ ${x.p}</span>`:'')+(x.op?`<button class="pick" data-k="${x.img}">${x.op.t==="num"?"✨ Escolher número":"🎨 Escolher cores"}</button>`:x.p?`<button class="add" data-n="${esc(x.n)}" data-p="${x.p}" data-i="${x.img}">🛒 Adicionar</button>`:`<a class="ask" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon}Consultar preço</a>`);
+    document.getElementById('lbRow').innerHTML=(MOSTRAR_PRECOS&&x.p?`<span class="lbpreco">R$ ${x.p}</span>`:'')+(x.op?`<button class="pick" data-k="${x.img}">${opBt(x)}</button>`:x.p?`<button class="add" data-n="${esc(x.n)}" data-p="${x.p}" data-i="${x.img}">🛒 Adicionar</button>`:`<a class="ask" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon}Consultar preço</a>`);
     lb.hidden=false;document.body.style.overflow='hidden';if(!lbAberto){lbAberto=true;history.pushState({foto:1},'');}document.getElementById('lbX').focus();}
   function fecharFoto(){if(!lbAberto)return;lbAberto=false;lb.hidden=true;document.body.style.overflow='';}
   document.addEventListener('click',e=>{const ph=e.target.closest('.ph[data-img]');if(ph)abrirFoto(ph.dataset.img);});
