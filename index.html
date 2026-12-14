@@ -320,42 +320,19 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
   const WA = "5585921616986";
   const MOSTRAR_PRECOS = true;
   const P = [
-    {c:"escolar", img:"plush-gato", n:"Caderno de pelúcia", d:"Capa fofinha de pelúcia com gatinho bordado, em rosa, azul e lilás.", b:"Queridinho"},
-    {c:"escolar", img:"caderno-flamingo", n:"Cadernos flamingo", d:"Capas estampadas com flamingos, para quem ama rosa."},
-    {c:"escolar", img:"caderno-dino", n:"Cadernos de dinossauro", d:"Para os pequenos exploradores: capas de dinossauro."},
-    {c:"escolar", img:"lapis-12", n:"Lápis de cor 12 cores", d:"Formato sextavado, cores vivas e macias."},
     {c:"escolar", img:"lapis-24", n:"Lápis de cor 24 cores", d:"Caixa grande, de madeira e não tóxico.", p:"19,99"},
     {c:"escolar", img:"tesoura-neon", n:"Tesoura escolar neon", d:"13 cm, em azul, amarelo, rosa e roxo.", p:"2,50"},
     {c:"escolar", img:"tesoura-pastel", n:"Tesoura escolar pastel", d:"13 cm, em tons pastel: azul, rosa, lilás e verde.", p:"3,50"},
-    {c:"escolar", img:"estojos", n:"Estojos de corações", d:"Brilhantes e com textura de corações, com zíper dourado."},
-    {c:"escolar", img:"caderno-anotacoes", n:"Caderno de anotações", d:"9x14 cm, 96 páginas pautadas, cantos arredondados e elástico."},
-    {c:"escolar", img:"calculadoras", n:"Calculadora colorida", d:"Teclas redondas e grandes, em amarelo, azul e branco.", b:"Novidade"},
-    {c:"mochilas", img:"mochila-rosa", n:"Kit mochila rosa", d:"Mochila de rodinhas, lancheira e estojo com personagem fofa.", b:"Queridinho"},
-    {c:"mochilas", img:"mochila-aranha", n:"Kit mochila aranha", d:"Mochila de rodinhas, lancheira e estojo em azul e vermelho."},
-    {c:"mochilas", img:"mochila-gato", n:"Kit mochila gato espacial", d:"Mochila de rodinhas, lancheira e estojo bem coloridos."},
-    {c:"mochilas", img:"mochila-astronauta", n:"Kit mochila astronauta", d:"Mochila de rodinhas com lancheira e estojo, tema espaço."},
-    {c:"mochilas", img:"mochila-gamer", n:"Kit mochila gamer", d:"Mochila de rodinhas, lancheira e estojo em 3D."},
-    {c:"arte", img:"massinha-soft", n:"Massinha soft 12 cores", d:"Super macia, à base de amido e atóxica."},
-    {c:"arte", img:"massinha-neon", n:"Massinha neon 6 cores", d:"Cores neon que não sujam as mãos. Atóxica."},
     {c:"arte", img:"palito-colorido", n:"Palito de picolé colorido", d:"Pacote com 100 unidades, ponta redonda.", p:"10,50"},
     {c:"arte", img:"palito-natural", n:"Palito de picolé natural", d:"Pacote com 100 unidades, ideal para artesanato.", p:"9,20"},
     {c:"fofuras", img:"canetas-display", n:"Canetas 10 cores com personagens", d:"Dez cores numa caneta só, com bonequinho no topo.", p:"10,00", b:"Sucesso"},
-    {c:"fofuras", img:"chaveiros", n:"Chaveiros de personagens", d:"Muitos modelos de desenhos, heróis e bichinhos."},
     {c:"fofuras", img:"ursinhos", n:"Chaveiro de ursinho", d:"Ursinho de pelúcia com lacinho, em rosa, branco e caramelo.", p:"9,00"},
-    {c:"fofuras", img:"lapis-coracao", n:"Lápis com borracha de coração", d:"Lápis decorado com ponteira de coração e flor."},
-    {c:"festas", img:"baloes", n:"Balões metalizados", d:"Letras e números em dourado, prata, rosa e rosé.", b:"Muitas opções"},
     {c:"festas", img:"cortina", n:"Cortina metalizada", d:"Cortina de franjas brilhantes para o painel da festa.", p:"11,00"},
     {c:"natal", img:"pisca-pisca", n:"Pisca-pisca LED", d:"100 LEDs coloridos, 8 funções, 9 metros.", p:"13,00", b:"Oferta"},
-    {c:"natal", img:"arvore", n:"Árvore de Natal", d:"Árvore verde clássica, pronta para enfeitar."},
-    {c:"natal", img:"bolas-vermelhas", n:"Bolas de Natal vermelhas", d:"Pacote com 6 bolas, lisas e com glitter."},
-    {c:"natal", img:"bolinhas-tubo", n:"Mini bolinhas no tubo", d:"Tubo com bolinhas douradas ou vermelhas."},
     {c:"natal", img:"estrelas", n:"Estrela vermelha", d:"Enfeite de estrela vazada para a árvore.", p:"7,90"},
-    {c:"natal", img:"sinos", n:"Sinos dourados", d:"Sinos com laço vermelho, folhagem e renas."},
     {c:"natal", img:"flores-natal", n:"Flores natalinas", d:"Kit com 3 flores com glitter, dourado ou vermelho.", p:"8,90"},
     {c:"natal", img:"fitas-natal", n:"Fitas natalinas", d:"Fitas com brilho em dourado, vermelho e prata.", p:"8,90"},
-    {c:"natal", img:"mini-presentes", n:"Mini presentes", d:"6 caixinhas metalizadas para pendurar na árvore."},
-    {c:"natal", img:"boneco-neve", n:"Boneco de neve", d:"Enfeite fofinho com gorro colorido.", p:"7,90"},
-    {c:"natal", img:"noel-tambor", n:"Papai Noel no tambor", d:"Enfeite de Papai Noel sobre tamborzinho dourado."}
+    {c:"natal", img:"boneco-neve", n:"Boneco de neve", d:"Enfeite fofinho com gorro colorido.", p:"7,90"}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const waIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
@@ -370,6 +347,13 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
           ${x.p ? `<button class="add" data-n="${esc(x.n)}" data-p="${x.p}" data-i="${x.img}">🛒 Adicionar</button>` : `<a class="ask" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon}Consultar preço</a>`}</div>
       </article>`;
     }).join("");
+  }
+  // seção sem produtos fica escondida (e some do menu) até ter produto de novo
+  for (const g of document.querySelectorAll(".grid")) {
+    if (g.children.length) continue;
+    const sec = g.closest("section"); if (!sec) continue;
+    sec.hidden = true;
+    document.querySelectorAll(`a[href="#${sec.id}"]`).forEach(a => a.hidden = true);
   }
   const el = document.getElementById("hoje");
   const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Fortaleza" }));
