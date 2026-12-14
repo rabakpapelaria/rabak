@@ -338,6 +338,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 <div class="modal" id="opm" role="dialog" aria-modal="true" aria-labelledby="opT"><div class="sheet"><button class="x" id="opX" aria-label="Fechar">✕</button>
 <h3 id="opT"></h3><div class="optop"><img id="opImg" alt=""><p id="opInfo"></p></div>
 <div id="opNum"><label class="fld">Qual número?<input id="opN" inputmode="numeric" maxlength="3" placeholder="Ex.: 25" autocomplete="off"></label><p class="ophint" id="opHint"></p></div>
+<div id="opVarBox" hidden><p class="oplab">Como você quer?</p><div class="cores" id="opVar"></div></div>
 <p class="oplab" id="opCorLab"></p><div class="cores" id="opCores"></div>
 <div class="opq" id="opQ"><span>Quantidade</span><span class="qty"><button type="button" data-d="-1" aria-label="Diminuir">−</button><b id="opQv">1</b><button type="button" data-d="1" aria-label="Aumentar">+</button></span></div>
 <p class="erro" id="opErr" role="alert"></p>
@@ -398,6 +399,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
     {c:"escritorio", img:"calc-colorida", n:"Calculadora colorida", d:"Teclas redondas em tons pastel, solar e pilha. Lilás ou rosa. Karuida.", p:"46,00"},
     {c:"escritorio", img:"calculadoras", n:"Calculadora de bolso colorida", d:"Teclas redondas e grandes, em amarelo, azul e branco.", b:"Novidade", p:"22,00"},
     {c:"escritorio", img:"calculadora-caerus", n:"Calculadora eletrônica 8 dígitos", d:"Prateada, com teclas azuis e cinza. Caerus CRS-185A.", p:"17,80"},
+    {c:"escritorio", img:"campainha-mesa", n:"Campainha de mesa", d:"Campainha de balcão cromada, com base preta. BRW.", p:"28,80"},
     {c:"escritorio", img:"perfurador", n:"Perfurador de papel", d:"Fura até 12 folhas de uma vez. Lyke Office.", p:"15,50"},
     {c:"escritorio", img:"perfurador-alicate", n:"Perfurador alicate", d:"1 furo de 6 mm, até 10 folhas. Lyke Office.", p:"10,00"},
     {c:"escritorio", img:"bloco-adesivo-neon", n:"Bloco adesivo neon", d:"4 blocos de 100 folhas, 38 x 50 mm. Jocar Office.", p:"10,00"},
@@ -454,7 +456,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
     {c:"arte", img:"meleka-neon", n:"Meleka neon 130 g", d:"Geleca em cores neon, não tóxica. Planetoys.", p:"9,90"},
     {c:"arte", img:"cola-isopor", n:"Cola para isopor e EVA", d:"Frasco de 90 g. Koala, da Delta.", p:"7,50"},
     {c:"arte", img:"eva-lyke", n:"Placa de EVA Lyke", d:"Escolha as cores e quantas placas de cada. Preço confirmado no WhatsApp.", op:{t:"cor", nome:"Placa de EVA Lyke", q:"quantas placas de cada", cores:["Vermelho","Verde","Azul","Azul claro","Roxo","Marrom","Laranja","Dourado","Pink","Prata","Preto","Branco"]}},
-    {c:"arte", img:"eva-placas", n:"Placa de EVA grande", d:"Escolha as cores e quantas placas de cada. Preço confirmado no WhatsApp.", op:{t:"cor", nome:"Placa de EVA grande", q:"quantas placas de cada", cores:["Verde limão","Verde","Amarelo","Laranja","Rosa","Pink","Vermelho","Azul claro","Branco","Cinza","Preto"]}},
+    {c:"arte", img:"eva-placas", n:"Placa de EVA 40 x 90", d:"Placa grande de 40 x 90 cm. Unidade por R$ 5,00 ou pacote completo por R$ 40,00. Escolha as cores.", p:"5,00", op:{t:"cor", nome:"Placa de EVA 40 x 90", q:"quantas placas de cada", var:[{n:"Unidade", p:"5,00", nome:"Placa de EVA 40 x 90", q:"quantas placas de cada", pu:"a placa"},{n:"Pacote completo", p:"40,00", nome:"Pacote de EVA 40 x 90", q:"quantos pacotes de cada", pu:"o pacote"}], cores:["Verde limão","Verde","Amarelo","Laranja","Rosa","Pink","Vermelho","Azul claro","Branco","Cinza","Preto"]}},
     {c:"arte", img:"tnt", n:"TNT por metro", d:"Várias cores. O preço é do metro.", p:"2,50", op:{t:"cor", nome:"TNT (metro)", q:"quantos metros de cada", pu:"o metro", cores:["Rosa","Preto","Azul claro","Amarelo ouro","Branco","Marrom","Pink","Vermelho","Verde","Amarelo","Laranja","Azul","Lilás"]}},
     {c:"fofuras", img:"canetas-display", n:"Canetas 10 cores com personagens", d:"Dez cores numa caneta só, com bonequinho no topo.", p:"10,00", b:"Sucesso"},
     {c:"fofuras", img:"chaveiros", n:"Chaveiros de personagens", d:"Muitos modelos de desenhos, heróis e bichinhos.", p:"14,00"},
@@ -467,8 +469,8 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
     {c:"festas", img:"balao-feliz-aniversario", n:"Balão Feliz Aniversário", d:"16 balões metalizados de letras com cerca de 40 cm. Azul ou pink.", p:"40,00", op:{t:"cor", nome:"Balão Feliz Aniversário", q:"quantos de cada", bt:"🎨 Escolher cor", cores:["Azul","Pink"]}},
     {c:"festas", img:"faixa-aniversario-colorida", n:"Faixa Feliz Aniversário colorida", d:"Letras coloridas com franja prateada, para pendurar.", p:"17,40"},
     {c:"festas", img:"faixa-aniversario-rose", n:"Faixa Feliz Aniversário rosé", d:"Letras em rosé, para pendurar.", p:"17,40"},
-    {c:"festas", img:"balao-coracao-25", n:"Balão coração vermelho 25 cm", d:"Balão metalizado de 10 polegadas. 1 unidade.", p:"6,50"},
-    {c:"festas", img:"balao-coracao-14", n:"Balão coração vermelho 14 cm", d:"Balão metalizado de 5,5 polegadas. Pacote com 3.", p:"5,10"},
+    {c:"festas", img:"balao-coracao-25", n:"Balão coração vermelho 25 cm", d:"Balão metalizado de 10 polegadas. 1 unidade.", p:"5,10"},
+    {c:"festas", img:"balao-coracao-14", n:"Balão coração vermelho 14 cm", d:"Balão metalizado de 5,5 polegadas. Pacote com 3.", p:"6,50"},
     {c:"festas", img:"balao-globo", n:"Balão globo 56 cm", d:"Balão metalizado redondo, com estampa de globo espelhado.", p:"16,00"},
     {c:"festas", img:"cortina", n:"Cortina metalizada", d:"Cortina de franjas brilhantes para o painel da festa.", p:"11,00"},
     {c:"festas", img:"cortina-coracoes", n:"Cortina de corações metalizada", d:"Vermelha, 1 x 2 m.", p:"15,00"},
@@ -527,13 +529,16 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
   // ===== escolher número / cores (produtos sem preço fixo) =====
   const COR={"Dourado":"linear-gradient(135deg,#f7e08a,#c9a227)","Dourada":"linear-gradient(135deg,#f7e08a,#c9a227)","Prata":"linear-gradient(135deg,#f4f4f4,#9e9e9e)","Rosé":"linear-gradient(135deg,#f6d1c1,#c98b7a)","Rosa":"#ff8fc1","Azul":"#2f6fd6","Azul claro":"#7cc8f2","Vermelho":"#e53935","Verde":"#2e9e4f","Verde limão":"#b5e61d","Amarelo":"#ffd60a","Laranja":"#ff8c1a","Pink":"#ff2d95","Roxo":"#8e44ad","Marrom":"#6d4c41","Branco":"#fff","Cinza":"#9e9e9e","Preto":"#222","Amarelo ouro":"#ffb703","Lilás":"#b39ddb"};
   const opm=document.getElementById('opm'),opCores=document.getElementById('opCores'),opN=document.getElementById('opN'),opErr=document.getElementById('opErr');
-  let OP=null,opCor=null,opQtd=1,opMap={};
+  let OP=null,opCor=null,opQtd=1,opMap={},opV=0;
+  const opVA=()=>OP.op.var?OP.op.var[opV]:{nome:OP.op.nome,p:OP.p,q:OP.op.q,pu:OP.op.pu};
+  function opTextos(){const v=opVA(),num=OP.op.t==='num';document.getElementById('opCorLab').textContent=num?'Escolha a cor':'Escolha as cores e '+(v.q||'quantos de cada');
+    document.getElementById('opInfo').innerHTML=v.p?`<b class="oppreco">R$ ${v.p}</b> ${esc(v.pu||'cada')}. Escolha e coloque no carrinho.`:'Escolha do seu jeito e coloque no carrinho. O preço é confirmado pela loja no WhatsApp, junto com o pedido.';}
   function opMsg(t){opErr.textContent=t;opErr.style.display=t?'block':'none';}
-  function abrirOp(key){const x=P.find(y=>y.img===key);if(!x||!x.op)return;OP=x;opCor=null;opQtd=1;opMap={};const num=x.op.t==='num';
+  function abrirOp(key){const x=P.find(y=>y.img===key);if(!x||!x.op)return;OP=x;opCor=null;opQtd=1;opMap={};opV=0;const num=x.op.t==='num';
     document.getElementById('opT').textContent=x.n;document.getElementById('opImg').src='../img/'+x.img+'.jpg';
     document.getElementById('opNum').hidden=!num;document.getElementById('opQ').hidden=!num;opN.value='';document.getElementById('opHint').textContent='';document.getElementById('opQv').textContent='1';
-    document.getElementById('opCorLab').textContent=num?'Escolha a cor':'Escolha as cores e '+(x.op.q||'quantos de cada');
-    document.getElementById('opInfo').innerHTML=x.p?`<b class="oppreco">R$ ${x.p}</b> ${esc(x.op.pu||'cada')}. Escolha e coloque no carrinho.`:'Escolha do seu jeito e coloque no carrinho. O preço é confirmado pela loja no WhatsApp, junto com o pedido.';
+    document.getElementById('opVarBox').hidden=!x.op.var;document.getElementById('opVar').innerHTML=(x.op.var||[]).map((v,i)=>`<button type="button" class="cor" data-vi="${i}" aria-pressed="${i===0}">${esc(v.n)} · R$ ${v.p}</button>`).join('');
+    opTextos();
     opCores.className=num?'cores':'cores lista';
     opCores.innerHTML=x.op.cores.map(c=>num?`<button type="button" class="cor" data-c="${esc(c)}" aria-pressed="false"><i style="background:${COR[c]||'#ccc'}"></i>${esc(c)}</button>`
       :`<div class="corq"><i style="background:${COR[c]||'#ccc'}"></i><span class="cn">${esc(c)}</span><span class="qty"><button type="button" data-c="${esc(c)}" data-d="-1" aria-label="Menos ${esc(c)}">−</button><b data-v="${esc(c)}">0</b><button type="button" data-c="${esc(c)}" data-d="1" aria-label="Mais ${esc(c)}">+</button></span></div>`).join('');
@@ -545,11 +550,12 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
     if(OP.op.t==='num'){opCor=c;opCores.querySelectorAll('.cor').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.c===c)));}
     else{opMap[c]=Math.max(0,(opMap[c]||0)+Number(b.dataset.d));opCores.querySelector(`b[data-v="${CSS.escape(c)}"]`).textContent=opMap[c];b.closest('.corq').classList.toggle('on',opMap[c]>0);}
     opMsg('');});
+  document.getElementById('opVar').addEventListener('click',e=>{const b=e.target.closest('button[data-vi]');if(!b||!OP)return;opV=Number(b.dataset.vi);document.querySelectorAll('#opVar .cor').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));opTextos();opMsg('');});
   document.getElementById('opQ').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;opQtd=Math.max(1,opQtd+Number(b.dataset.d));document.getElementById('opQv').textContent=opQtd;});
-  document.getElementById('opAdd').addEventListener('click',()=>{if(!OP)return;const o=OP.op,it=[];
+  document.getElementById('opAdd').addEventListener('click',()=>{if(!OP)return;const o=OP.op,v=opVA(),it=[];
     if(o.t==='num'){if(!opN.value){opMsg('Digite o número.');opN.focus();return;}if(!opCor){opMsg('Escolha a cor.');return;}it.push([`${o.nome} ${opN.value} · ${opCor}`,opQtd]);}
-    else{for(const c of o.cores)if(opMap[c]>0)it.push([`${o.nome} · ${c}`,opMap[c]]);if(!it.length){opMsg('Escolha pelo menos uma cor no botão +.');return;}}
-    for(const[n,q]of it){C[n]=C[n]||{p:OP.p||'',i:OP.img,q:0};C[n].q+=q;}upd();fecharOp();openCart();});
+    else{for(const c of o.cores)if(opMap[c]>0)it.push([`${v.nome} · ${c}`,opMap[c]]);if(!it.length){opMsg('Escolha pelo menos uma cor no botão +.');return;}}
+    for(const[n,q]of it){C[n]=C[n]||{p:v.p||'',i:OP.img,q:0};C[n].q+=q;}upd();fecharOp();openCart();});
   document.addEventListener('click',e=>{const b=e.target.closest('.pick[data-k]');if(!b)return;if(lbAberto)history.back();abrirOp(b.dataset.k);});
   document.getElementById('opX').addEventListener('click',fecharOp);
   opm.addEventListener('click',e=>{if(e.target===opm)fecharOp();});
