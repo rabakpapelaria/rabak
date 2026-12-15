@@ -195,6 +195,8 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 .oppreco{display:inline-block;background:var(--yellow);color:var(--deep);border-radius:10px;padding:1px 8px;font-size:16px}
 .oplab{font-weight:800;color:var(--deep);font-size:14px;margin:14px 0 8px}
 .ophint{font-size:13px;color:#556;margin:6px 0 0;min-height:1.2em}
+.corq .ct{display:block;font-size:12px;color:#667;font-weight:700}.corq .ct b{color:var(--deep);background:var(--yellow);border-radius:6px;padding:0 5px}
+.optot{margin:12px 0 0;text-align:right;font-weight:800;color:var(--deep);font-size:16px}.optot b{font-size:19px}
 .cores{display:flex;flex-wrap:wrap;gap:8px}.cores.lista{display:block}
 .cores i,.corq i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block;flex:none}
 .cor{display:inline-flex;align-items:center;gap:7px;border:2px solid #e3e8f7;background:#fff;color:var(--ink);border-radius:30px;padding:7px 14px 7px 9px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:42px}
@@ -375,6 +377,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 <div id="opVarBox" hidden><p class="oplab">Como você quer?</p><div class="cores" id="opVar"></div></div>
 <p class="oplab" id="opCorLab"></p><div class="cores" id="opCores"></div>
 <div class="opq" id="opQ"><span>Quantidade</span><span class="qty"><button type="button" data-d="-1" aria-label="Diminuir">−</button><b id="opQv">1</b><button type="button" data-d="1" aria-label="Aumentar">+</button></span></div>
+<p class="optot" id="opTot" hidden></p>
 <p class="erro" id="opErr" role="alert"></p>
 <button type="button" class="pick big" id="opAdd">🛒 Colocar no carrinho</button></div></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbN">
@@ -497,6 +500,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
     {c:"arte", img:"cola-isopor", n:"Cola para isopor e EVA", d:"Frasco de 90 g. Koala, da Delta.", p:"7,50"},
     {c:"arte", img:"eva-lyke", n:"Placa de EVA Lyke", d:"Escolha as cores e quantas placas de cada. Preço confirmado no WhatsApp.", op:{t:"cor", nome:"Placa de EVA Lyke", q:"quantas placas de cada", cores:["Vermelho","Verde","Azul","Azul claro","Roxo","Marrom","Laranja","Dourado","Pink","Prata","Preto","Branco"]}},
     {c:"arte", img:"eva-placas", n:"Placa de EVA 40 x 90", d:"Placa grande de 40 x 90 cm. Unidade por R$ 5,00 ou pacote com 10 placas por R$ 40,00. Escolha as cores.", p:"5,00", op:{t:"cor", nome:"Placa de EVA 40 x 90", q:"quantas placas de cada", var:[{n:"Unidade", p:"5,00", nome:"Placa de EVA 40 x 90", q:"quantas placas de cada", pu:"a placa"},{n:"Pacote com 10 placas", p:"40,00", nome:"Pacote de EVA 40 x 90 (10 placas)", q:"quantos pacotes de cada", pu:"o pacote com 10 placas"}], cores:["Verde limão","Verde","Amarelo","Laranja","Rosa","Pink","Vermelho","Azul claro","Branco","Cinza","Preto"]}},
+    {c:"arte", img:"eva-glitter", n:"Placa de EVA com glitter", d:"10 cores. Vermelho em 40 x 60 cm; as outras cores em 40 x 48 cm. O preço aparece quando você escolhe a cor.", b:"10 cores", op:{t:"cor", nome:"Placa de EVA glitter", q:"quantas placas de cada", pc:{"*":"4,00", "Vermelho":"5,00"}, tm:{"*":"40 x 48 cm", "Vermelho":"40 x 60 cm"}, sw:{"Rosa":"linear-gradient(135deg,#f08ab0,#c2507a)","Lilás":"linear-gradient(135deg,#d9c8e6,#9f84b5)","Marrom":"linear-gradient(135deg,#9a5a4f,#5a2a26)","Branco":"linear-gradient(135deg,#ffffff,#e6dcdc)","Vermelho":"linear-gradient(135deg,#f0605f,#c22a2c)","Azul":"linear-gradient(135deg,#3fb0d4,#0b6f93)","Dourado":"linear-gradient(135deg,#ffd45a,#e09a12)","Verde":"linear-gradient(135deg,#2fa66f,#03643a)","Preto":"linear-gradient(135deg,#4a3d42,#140c0f)","Prata":"linear-gradient(135deg,#f2f2f4,#9a99a0)"}, cores:["Rosa","Lilás","Marrom","Branco","Vermelho","Azul","Dourado","Verde","Preto","Prata"]}},
     {c:"arte", img:"tnt", n:"TNT por metro", d:"Várias cores. O preço é do metro.", p:"2,50", op:{t:"cor", nome:"TNT (metro)", q:"quantos metros de cada", pu:"o metro", cores:["Rosa","Preto","Azul claro","Amarelo ouro","Branco","Marrom","Pink","Vermelho","Verde","Amarelo","Laranja","Azul","Lilás"]}},
     {c:"fofuras", img:"canetas-display", n:"Canetas 10 cores com personagens", d:"Dez cores numa caneta só, com bonequinho no topo.", p:"10,00", b:"Sucesso"},
     {c:"fofuras", img:"chaveiros", n:"Chaveiros de personagens", d:"Muitos modelos de desenhos, heróis e bichinhos.", p:"14,00"},
@@ -607,9 +611,10 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
   const COR={"Dourado":"linear-gradient(135deg,#f7e08a,#c9a227)","Dourada":"linear-gradient(135deg,#f7e08a,#c9a227)","Prata":"linear-gradient(135deg,#f4f4f4,#9e9e9e)","Rosé":"linear-gradient(135deg,#f6d1c1,#c98b7a)","Rosa":"#ff8fc1","Azul":"#2f6fd6","Azul claro":"#7cc8f2","Vermelho":"#e53935","Verde":"#2e9e4f","Verde limão":"#b5e61d","Amarelo":"#ffd60a","Laranja":"#ff8c1a","Pink":"#ff2d95","Roxo":"#8e44ad","Marrom":"#6d4c41","Branco":"#fff","Cinza":"#9e9e9e","Preto":"#222","Amarelo ouro":"#ffb703","Lilás":"#b39ddb"};
   const opm=document.getElementById('opm'),opCores=document.getElementById('opCores'),opN=document.getElementById('opN'),opErr=document.getElementById('opErr');
   let OP=null,opCor=null,opQtd=1,opMap={},opV=0;
+  const opPc=(o,c)=>o.pc?(o.pc[c]||o.pc['*']):'',opTm=(o,c)=>o.tm?(o.tm[c]||o.tm['*']):'';
   const opVA=()=>OP.op.var?OP.op.var[opV]:{nome:OP.op.nome,p:OP.p,q:OP.op.q,pu:OP.op.pu};
   function opTextos(){const v=opVA(),num=OP.op.t!=='cor';document.getElementById('opCorLab').textContent=num?'Escolha a cor':'Escolha as '+(OP.op.lab||'cores')+' e '+(v.q||'quantos de cada');
-    document.getElementById('opInfo').innerHTML=v.p?`<b class="oppreco">R$ ${v.p}</b> ${esc(v.pu||'cada')}. Escolha e coloque no carrinho.`:'Escolha do seu jeito e coloque no carrinho. O preço é confirmado pela loja no WhatsApp, junto com o pedido.';}
+    document.getElementById('opInfo').innerHTML=OP.op.pc?'Escolha as cores e quantas de cada. O preço aparece quando você escolhe.':v.p?`<b class="oppreco">R$ ${v.p}</b> ${esc(v.pu||'cada')}. Escolha e coloque no carrinho.`:'Escolha do seu jeito e coloque no carrinho. O preço é confirmado pela loja no WhatsApp, junto com o pedido.';}
   function opMsg(t){opErr.textContent=t;opErr.style.display=t?'block':'none';}
   function abrirOp(key){const x=P.find(y=>y.img===key);if(!x||!x.op)return;OP=x;opCor=null;opQtd=1;opMap={};opV=0;const num=x.op.t!=='cor',txt=x.op.t==='txt';opN.setAttribute('inputmode',txt?'text':'numeric');opN.maxLength=txt?20:3;opN.placeholder=txt?'Ex.: ANA':'Ex.: 25';opN.setAttribute('autocapitalize',txt?'characters':'off');document.getElementById('opNLab').textContent=txt?'Qual nome ou letras?':'Qual número?';
     document.getElementById('opT').textContent=x.n;document.getElementById('opImg').src='../img/'+x.img+'.jpg';
@@ -618,8 +623,12 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
     opTextos();
     opCores.className=num?'cores':'cores lista';
     opCores.innerHTML=x.op.cores.map(c=>num?`<button type="button" class="cor" data-c="${esc(c)}" aria-pressed="false"><i style="background:${(x.op.sw||{})[c]||COR[c]||'#ccc'}"></i>${esc(c)}</button>`
-      :`<div class="corq"><i style="background:${(x.op.sw||{})[c]||COR[c]||'#ccc'}"></i><span class="cn">${esc(c)}</span><span class="qty"><button type="button" data-c="${esc(c)}" data-d="-1" aria-label="Menos ${esc(c)}">−</button><b data-v="${esc(c)}">0</b><button type="button" data-c="${esc(c)}" data-d="1" aria-label="Mais ${esc(c)}">+</button></span></div>`).join('');
-    opMsg('');opm.classList.add('on');}
+      :`<div class="corq"><i style="background:${(x.op.sw||{})[c]||COR[c]||'#ccc'}"></i><span class="cn">${esc(c)}${x.op.tm||x.op.pc?`<small class="ct" data-t="${esc(c)}">${esc(opTm(x.op,c))}</small>`:''}</span><span class="qty"><button type="button" data-c="${esc(c)}" data-d="-1" aria-label="Menos ${esc(c)}">−</button><b data-v="${esc(c)}">0</b><button type="button" data-c="${esc(c)}" data-d="1" aria-label="Mais ${esc(c)}">+</button></span></div>`).join('');
+    opTot();opMsg('');opm.classList.add('on');}
+  function opTot(){const o=OP&&OP.op,el=document.getElementById('opTot');if(!o||!o.pc||o.t!=='cor'){el.hidden=true;return;}let t=0,q=0;
+    for(const c of o.cores){const k=opMap[c]||0,p=opPc(o,c),tm=opTm(o,c);t+=k*num(p);q+=k;
+      const sm=opCores.querySelector(`small[data-t="${CSS.escape(c)}"]`);if(sm)sm.innerHTML=esc(tm)+(k?`${tm?' · ':''}<b>R$ ${p}</b> cada`:'');}
+    el.hidden=!q;el.innerHTML=q?`${q} ${q>1?'placas':'placa'} · Total <b>${br(t)}</b>`:'';}
   function fecharOp(){opm.classList.remove('on');}
   const opChars=()=>opN.value.split('').filter(Boolean);
   opN.addEventListener('input',()=>{const txt=OP&&OP.op.t==='txt';
@@ -628,15 +637,15 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
     document.getElementById('opHint').textContent=!d.length||!u?'':d.length===1?`1 ${u.u}${txt?' da letra ':' do número '}${d[0]}${tot}`:`São ${d.length} ${u.us}: ${d.join(', ').replace(/, (\w)$/,' e $1')}${tot}`;opMsg('');});
   opCores.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b||!OP)return;const c=b.dataset.c;
     if(OP.op.t!=='cor'){opCor=c;opCores.querySelectorAll('.cor').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.c===c)));}
-    else{opMap[c]=Math.max(0,(opMap[c]||0)+Number(b.dataset.d));opCores.querySelector(`b[data-v="${CSS.escape(c)}"]`).textContent=opMap[c];b.closest('.corq').classList.toggle('on',opMap[c]>0);}
+    else{opMap[c]=Math.max(0,(opMap[c]||0)+Number(b.dataset.d));opCores.querySelector(`b[data-v="${CSS.escape(c)}"]`).textContent=opMap[c];b.closest('.corq').classList.toggle('on',opMap[c]>0);opTot();}
     opMsg('');});
   document.getElementById('opVar').addEventListener('click',e=>{const b=e.target.closest('button[data-vi]');if(!b||!OP)return;opV=Number(b.dataset.vi);document.querySelectorAll('#opVar .cor').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));opTextos();opMsg('');});
   document.getElementById('opQ').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;opQtd=Math.max(1,opQtd+Number(b.dataset.d));document.getElementById('opQv').textContent=opQtd;opN.dispatchEvent(new Event('input'));});
   document.getElementById('opAdd').addEventListener('click',()=>{if(!OP)return;const o=OP.op,v=opVA(),it=[];
     if(o.t!=='cor'){const txt=o.t==='txt';if(!opN.value){opMsg(txt?'Digite o nome ou as letras.':'Digite o número.');opN.focus();return;}if(!opCor){opMsg('Escolha a cor.');return;}
       const cont=new Map();for(const ch of opChars())cont.set(ch,(cont.get(ch)||0)+1);for(const[ch,k]of cont)it.push([`${v.nome} ${ch} · ${opCor}`,k*opQtd]);}
-    else{for(const c of o.cores)if(opMap[c]>0)it.push([`${v.nome} · ${c}`,opMap[c]]);if(!it.length){opMsg('Escolha pelo menos uma '+(o.lab1||'cor')+' no botão +.');return;}}
-    for(const[n,q]of it){C[n]=C[n]||{p:v.p||'',i:OP.img,q:0};C[n].q+=q;}upd();fecharOp();openCart();});
+    else{for(const c of o.cores)if(opMap[c]>0)it.push([`${v.nome}${o.tm?' '+opTm(o,c):''} · ${c}`,opMap[c],o.pc?opPc(o,c):v.p]);if(!it.length){opMsg('Escolha pelo menos uma '+(o.lab1||'cor')+' no botão +.');return;}}
+    for(const[n,q,p]of it){C[n]=C[n]||{p:(p===undefined?v.p:p)||'',i:OP.img,q:0};C[n].q+=q;}upd();fecharOp();openCart();});
   document.addEventListener('click',e=>{const b=e.target.closest('.pick[data-k]');if(!b)return;if(lbAberto)history.back();abrirOp(b.dataset.k);});
   document.getElementById('opX').addEventListener('click',fecharOp);
   opm.addEventListener('click',e=>{if(e.target===opm)fecharOp();});
