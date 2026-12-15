@@ -39,6 +39,20 @@ nav .brand img{width:44px;height:44px}
 nav .mini{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#073b1d;text-decoration:none;font-weight:800;border-radius:30px;padding:9px 16px;font-size:15px;min-height:44px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:0 max(5vw,16px) 10px;max-width:1180px;margin:0 auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+/* seções em páginas que arrastam para o lado (como a tela de apps do celular) */
+.grid{--gap:18px}
+.grid.trilho{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:6px 0 18px;margin-bottom:-12px}
+.grid.trilho::-webkit-scrollbar{display:none}
+.grid.trilho>.pagina{flex:0 0 100%;display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:var(--gap);align-content:start;scroll-snap-align:start;scroll-snap-stop:always}
+.pags{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pags[hidden]{display:none}
+.pags button{border:0;font:inherit;cursor:pointer;background:#fff;color:var(--deep);box-shadow:0 4px 14px rgba(11,42,134,.18)}
+.pags .pv,.pags .px{width:44px;height:44px;border-radius:50%;font-size:26px;font-weight:800;line-height:1;display:grid;place-items:center}
+.pags .pv:disabled,.pags .px:disabled{opacity:.35;cursor:default}
+.pags .pn{min-width:84px;text-align:center;font-weight:800;font-size:15px}
+.pags .vt{border-radius:30px;padding:10px 16px;font-weight:800;font-size:14px;min-height:44px}
+.pags .dica{flex-basis:100%;text-align:center;font-size:13px;font-weight:700;opacity:.75;margin-top:-4px}
+@media(max-width:600px){.grid{--gap:12px}}
 .busca{padding:0 max(5vw,16px) 10px;max-width:1180px;margin:0 auto}
 .bx{display:flex;align-items:center;gap:8px;background:#fff;border-radius:30px;padding:0 5px 0 14px;min-height:46px;max-width:680px;cursor:text}
 .bx:focus-within{box-shadow:0 0 0 3px var(--yellow)}
@@ -826,6 +840,42 @@ mpClear.onclick=()=>{if(confirm('Apagar o histórico de pedidos deste aparelho?'
 send.addEventListener('click',()=>{const it=Object.entries(C).map(([n,x])=>({n,p:x.p,q:x.q}));if(it.length)salvarPedido(it,'Carrinho · '+document.querySelector('input[name=ent]:checked').value);});
 </script>
 
+<script>
+// ===== seções em páginas (arrastar para o lado)
+(function(){
+  const toque=matchMedia('(pointer:coarse)').matches;
+  const passo=g=>g.clientWidth+(parseFloat(getComputedStyle(g).columnGap)||0);
+  const colunas=g=>innerWidth<=600?2:Math.max(2,Math.floor((g.parentElement.clientWidth+18)/(200+18)));
+  const secoes=[];
+  for(const g of document.querySelectorAll('.grid[data-cat]')){
+    if(!g.children.length)continue;
+    const bar=document.createElement('div');bar.className='pags';
+    bar.innerHTML='<button type="button" class="pv" aria-label="Página anterior">‹</button><span class="pn" aria-live="polite"></span><button type="button" class="px" aria-label="Próxima página">›</button><button type="button" class="vt"></button>'+(toque?'<span class="dica">Arraste para o lado para ver mais ➜</span>':'');
+    g.after(bar);secoes.push({g,bar,itens:[...g.children],aberto:false,pag:0,pags:1,C:0});
+  }
+  function lista(S){S.g.classList.remove('trilho');S.g.replaceChildren(...S.itens);}
+  function montar(S){const{g,bar,itens}=S,n=itens.length,ctl=bar.querySelectorAll('.pv,.px,.pn,.dica');
+    if(S.aberto){lista(S);bar.querySelector('.vt').textContent='Ver em páginas';ctl.forEach(e=>e.hidden=true);bar.hidden=false;return;}
+    const C=colunas(g),P=C*(n>C?2:1),pags=Math.ceil(n/P);
+    if(pags<=1){lista(S);bar.hidden=true;S.pags=1;return;}
+    const refaz=!(g.classList.contains('trilho')&&S.C===C&&S.pags===pags);
+    if(refaz){
+      const pg=[];for(let k=0;k<pags;k++){const d=document.createElement('div');d.className='pagina';d.append(...itens.slice(k*P,k*P+P));pg.push(d);}
+      g.style.setProperty('--cols',C);g.classList.add('trilho');g.replaceChildren(...pg);S.C=C;S.pags=pags;}
+    bar.hidden=false;ctl.forEach(e=>e.hidden=false);bar.querySelector('.vt').textContent=`Ver todos (${n})`;
+    if(refaz){S.pag=Math.min(S.pag,pags-1);g.scrollLeft=S.pag*passo(g);}atual(S);}
+  function atual(S){const{g,bar}=S;if(S.aberto||S.pags<=1)return;S.pag=Math.max(0,Math.min(S.pags-1,Math.round(g.scrollLeft/passo(g))));
+    bar.querySelector('.pn').textContent=`${S.pag+1} de ${S.pags}`;bar.querySelector('.pv').disabled=S.pag===0;bar.querySelector('.px').disabled=S.pag===S.pags-1;}
+  for(const S of secoes){const{g,bar}=S;
+    g.addEventListener('scroll',()=>atual(S),{passive:true});
+    bar.querySelector('.pv').onclick=()=>g.scrollTo({left:(S.pag-1)*passo(g),behavior:'smooth'});
+    bar.querySelector('.px').onclick=()=>g.scrollTo({left:(S.pag+1)*passo(g),behavior:'smooth'});
+    bar.querySelector('.vt').onclick=()=>{S.aberto=!S.aberto;S.pag=0;montar(S);if(!S.aberto)g.closest('section').scrollIntoView({block:'start'});};
+    montar(S);}
+  // só refaz quando a largura muda (no celular a barra do navegador some/aparece e muda só a altura)
+  let t,larg=innerWidth;addEventListener('resize',()=>{if(innerWidth===larg)return;larg=innerWidth;clearTimeout(t);t=setTimeout(()=>secoes.forEach(S=>{S.C=0;montar(S);}),150);});
+})();
+</script>
 <div class="modal" id="appIos" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet"><button class="x" onclick="appIos.classList.remove('on')" aria-label="Fechar">✕</button>
 <h3>Instalar o app no iPhone</h3>
 <ol class="passos"><li>No Safari, toque no botão <b>Compartilhar</b> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></li><li>Role a lista e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. Pronto! O ícone da Rabak fica na tela do seu celular.</li></ol>
