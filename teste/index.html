@@ -304,7 +304,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
 
 <div class="perks"><div class="wrap">
   <span><i></i>Atendimento pelo WhatsApp</span>
-  <span><i></i>Seg a sáb 08h–17h · Dom 08h–12h</span>
+  <span><i></i>Ter a sáb 08h–17h · Dom e seg 08h–12h</span>
   <span><i></i>Rua Otacílio Viana de Lima, 58</span>
 </div></div>
 
@@ -364,7 +364,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
     <p style="font-size:19px;color:#dbe4ff;margin:12px 0 0">Tem muito mais na loja do que cabe aqui no site: papel A4, utilidades, brinquedos e muitas variedades.</p>
     <div class="info">
       <div><b>Endereço</b>Rua Otacílio Viana de Lima, 58 · Horizonte – CE</div>
-      <div><b>Horário</b>Segunda a sábado: 08h às 17h<br>Domingo: 08h às 12h<br><span id="hoje">Aberto todos os dias</span></div>
+      <div><b>Horário</b>Terça a sábado: 08h às 17h<br>Domingo e segunda: 08h às 12h<br><span id="hoje">Aberto todos os dias</span></div>
     </div>
     <div class="btns">
       <a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Otac%C3%ADlio+Viana+de+Lima+58+Horizonte+CE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Abrir no Google Maps</a>
@@ -404,7 +404,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
   const WA = "5585921616986";
   const MOSTRAR_PRECOS = true;
   const P = [
-    {c:"escolar", img:"plush-gato", n:"Caderno de pelúcia", d:"Capa fofinha de pelúcia com gatinho bordado, em rosa, azul e lilás.", b:"Queridinho", p:"38,00"},
+    {c:"escolar", img:"plush-gato", n:"Caderno de pelúcia", d:"Capa fofinha de pelúcia com gatinho bordado, em rosa, azul e lilás.", b:"Queridinho", p:"30,00"},
     {c:"escolar", img:"caderno-flamingo", n:"Cadernos flamingo", d:"Capas estampadas com flamingos, para quem ama rosa.", p:"14,00"},
     {c:"escolar", img:"caderno-dino", n:"Cadernos de dinossauro", d:"Para os pequenos exploradores: capas de dinossauro.", p:"14,00"},
     {c:"escolar", img:"caderno-jandaia", n:"Caderno infantil Jandaia", d:"Capas ilustradas: menina de bicicleta ou escola.", p:"8,60", op:{t:"cor", nome:"Caderno infantil Jandaia", q:"quantos de cada", lab:"capas", lab1:"capa", bt:"📒 Escolher capa", cores:["Menina de bicicleta","Escola"], sw:{"Menina de bicicleta":"#ff8c1a","Escola":"#7cc8f2"}}},
@@ -618,7 +618,7 @@ nav .bar .right{display:flex;gap:8px;align-items:center}
   }
   const el = document.getElementById("hoje");
   const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Fortaleza" }));
-  const h = d.getHours() + d.getMinutes() / 60, fecha = d.getDay() === 0 ? 12 : 17;
+  const h = d.getHours() + d.getMinutes() / 60, fecha = d.getDay() <= 1 ? 12 : 17; // domingo (0) e segunda (1) fecham ao meio-dia
   const aberto = h >= 8 && h < fecha;
   el.textContent = aberto ? "Aberto agora" : "Fechado agora · abre às 08h";
   el.classList.toggle("fechado", !aberto);
